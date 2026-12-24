@@ -105,7 +105,7 @@
    © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 (function () {
   'use strict';
-  var LOCK = {"salt": "sds-u4|", "end": "2027-06-08", "windows": [["2026-11-03", ["d038e01737e701c3fc74c3cf", "7935b7096dc9d1f5d4a3d378", "dee3a419dc41d8dcc5ad9464", "999a8cb0f6f5c57b6511c79c", "4f7edcc4dbd415c5aa940b77"]], ["2026-12-03", ["ff18616a71b6f42099086a16", "1098966455c7993cf91bd0fe", "a32f2d62ec90136bf5b317bc", "bab18c08335914007d0b6f34", "ee8efd2356d4b5847c472ad9"]]], "mv": "b307be9d"};
+  var LOCK = {"salt": "sds-u4|", "end": "2027-06-08", "windows": [["2026-11-03", ["d038e01737e701c3fc74c3cf", "7935b7096dc9d1f5d4a3d378", "dee3a419dc41d8dcc5ad9464", "999a8cb0f6f5c57b6511c79c", "4f7edcc4dbd415c5aa940b77"]], ["2026-12-03", ["ff18616a71b6f42099086a16", "1098966455c7993cf91bd0fe", "a32f2d62ec90136bf5b317bc", "bab18c08335914007d0b6f34", "ee8efd2356d4b5847c472ad9"]]], "mv": "9f278c19"};
   var SEARCH = window.SDS_SEARCH || [];
   var KEY_UNLOCK = 'sds_u4_unlock_v1';
   var PAGE = (document.body && document.body.getAttribute('data-page')) || location.pathname;
