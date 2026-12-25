@@ -335,7 +335,7 @@ body{background:#008080}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;clear:both}.docs figure{margin:0}.docs .zm{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.docs .zm.big{cursor:zoom-out}.dg.solo{grid-template-columns:1fr}.docs img{width:100%;display:block;background:#fff}.docs figcaption{font:400 1.5cqw/1.4 Georgia,serif;color:#e8d9b8;margin-top:.6cqw}
 .rp{display:grid;grid-template-columns:auto 1fr;gap:.35cqw 1.6cqw;margin:.8cqw 0;font:400 1.7cqw/1.35 "Courier New",monospace}.rp dt{color:#e2bf6e;font-weight:700}.rp dd{margin:0;overflow-wrap:anywhere}.inp.nm{width:40cqw;font-size:2cqw;text-transform:none;letter-spacing:0}
 .mb95 .mbr{flex-wrap:wrap}
-.wm{position:absolute;inset:0;pointer-events:none}.wm span{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:wmi .7s ease-out forwards;font:700 2.5cqw/1.1 Georgia,serif;letter-spacing:.08em;color:#fff6e0;text-shadow:0 0 .5cqw #000,0 0 .9cqw #000,0 .2cqw .2cqw #000;white-space:nowrap}
+.dv{margin:.4cqw 0}.dvg{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw}.dvg .pb,.dv .pb{text-transform:none;letter-spacing:.02em;font-size:1.5cqw;text-align:left;padding:.8cqw 1cqw}.wm{position:absolute;inset:0;pointer-events:none}.wm span{position:absolute;transform:translate(-50%,-50%);opacity:0;animation:wmi .7s ease-out forwards;font:700 2.5cqw/1.1 Georgia,serif;letter-spacing:.08em;color:#fff6e0;text-shadow:0 0 .5cqw #000,0 0 .9cqw #000,0 .2cqw .2cqw #000;white-space:nowrap}
 .wm .xl{font-size:3.6cqw;letter-spacing:.2em}.wm .sm{font-size:1.7cqw;letter-spacing:.03em}.wm .fr{font:italic 700 2cqw/1.1 Georgia,serif;letter-spacing:.02em;color:#ffe59a}.wm .md{font-size:1.9cqw;letter-spacing:.03em}.wm .ger{font-size:2.2cqw;letter-spacing:.03em;color:#ffb27a}.wm .cut{font-size:2.5cqw;letter-spacing:.02em;color:#ff8f7d}.wm .cut2{font-size:1.9cqw;letter-spacing:.02em}@keyframes wmi{to{opacity:1}}
 .wl{position:absolute;right:2cqw;top:9cqh;font:700 1.8cqw/1 Georgia,serif;color:#f6ecd8;background:rgba(8,6,4,.8);padding:.8cqw 1.2cqw}.wl i{display:inline-block;width:1.5cqw;height:1.5cqw;vertical-align:-.2cqw;margin-right:.5cqw;border:.12cqw solid #f6ecd8}.wl .a{background:#4a7096}.wl .c{background:#b0643e}
 </style>
@@ -368,6 +368,7 @@ var LIP=(function(){var tried=false,an=null,buf=null,fb=null,mA=null,getC=null,t
 
 (function(){
 var D=window.R40CD, st=document.getElementById('stage');
+var DEV=/(^|[?#&\/])dev\/?$/i.test(location.href)&&(window.R40_TEST||(function(){try{return localStorage.getItem('sds_u4_unlock_v1')==='m:9f278c19';}catch(e){return false;}})());if(DEV)D.teacher=true;
 var MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
 var REV={};for(var k in MORSE)REV[MORSE[k]]=k;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
@@ -491,7 +492,7 @@ function msgbox(title2,html,btns,icon){var old=st.querySelector('.mb95-wrap');if
  w.querySelector('.x').addEventListener('click',function(e){e.stopPropagation();w.remove();var l=btns&&btns[btns.length-1];if(l&&l[2])l[1]();});
  st.appendChild(w);setTimeout(function(){var f=row.querySelector('button');if(f)f.focus();},30);return w;}
 function saveFile(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({game:'room40',v:2,report:RP,level:LV,max:reached(),beat:+(ls(SAVEK)||0),saved:new Date().toISOString()})],{type:'application/json'}));a.download='room40-save.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
-function loadFile(){var f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=function(){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.game==='room40'){ls(SAVEK,String(d.v===2?+d.beat||0:mapOld(+d.beat||0)));if(d.v===2){RP=d.report||{};ls(RPK,JSON.stringify(RP));if(d.level>=0&&d.level<=2){LV=+d.level;ls('r40cd_level',String(LV));}ls('r40cd_max',String(+d.max||0));}msgbox('ROOM 40',t('loaded'),[['OK',title]],'info');}}catch(e){}};r.readAsText(f.files[0]);};f.click();}
+function loadFile(){var f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=function(){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.game==='room40'){ls(SAVEK,String(d.v===2?+d.beat||0:mapOld(+d.beat||0)));if(d.v===2){RP=d.report||{};ls(RPK,JSON.stringify(RP));if(d.level>=0&&d.level<=2){LV=+d.level;ls('r40cd_level',String(LV));}ls(MAXK,String(+d.max||0));}msgbox('ROOM 40',t('loaded'),[['OK',title]],'info');}}catch(e){}};r.readAsText(f.files[0]);};f.click();}
 function setMusic(on){musicOn=on;ls('r40cd_music',musicOn?'on':'off');var w=MU.want;MU.key='__';music(w);if(!musicOn)ambience(false);var b=HUD.querySelector('[data-h=music]');if(b)b.setAttribute('aria-pressed',musicOn);}
 function setVoice(on){voiceOn=on;ls('r40cd_voice',voiceOn?'on':'off');if(!voiceOn)quiet();var b=HUD.querySelector('[data-h=voice]');if(b)b.setAttribute('aria-pressed',voiceOn);}
 function howTo(){msgbox(t('howh'),U.howp[ES?1:0].map(function(x){return '<p>'+esc(x)+'</p>';}).join(''),[['OK',null]],'info');}
@@ -547,9 +548,9 @@ document.addEventListener('keyup',function(e){if(e.code==='Space'&&keyUp){keyUp(
 
 /* ---------- the story player ---------- */
 var B=D.beats,idx=0,advance=null,miss=0,lastWho=null;
-var SAVEK=D.teacher?'r40cd_tsave2':'r40cd_save2',OLDK=SAVEK.slice(0,-1);function mapOld(o){return o+(o>=32?1:0)+(o>=40?5:0);}
+var SAVEK=D.teacher?'r40cd_tsave2':'r40cd_save2',OLDK=SAVEK.slice(0,-1);var MAXK=D.teacher?'r40cd_tmax':'r40cd_max';function mapOld(o){return o+(o>=32?1:0)+(o>=40?5:0);}
 (function(){var o=ls(OLDK);if(o&&!ls(SAVEK))ls(SAVEK,String(mapOld(+o||0)));})();
-function save(){ls(SAVEK,String(idx));if(idx>+(ls('r40cd_max')||0))ls('r40cd_max',String(idx));}
+function save(){ls(SAVEK,String(idx));if(idx>+(ls(MAXK)||0))ls(MAXK,String(idx));}
 function checkpoint(i){for(var j=i;j>=0;j--)if(B[j].save)return j;return 0;}
 function skipScene(){for(var j=idx+1;j<B.length;j++){if(B[j].t!=='say'){go(j);return;}}}
 function statusFor(b){if(b.t==='card')return b.h[ES?1:0]+' · '+b.s[ES?1:0];if(b.t==='say')return D.chars[b.who].name;if(b.t==='practice')return t('pr_h');if(b.t==='int')return t('in_h')+' '+(b.i+1)+' '+t('of');if(b.t==='decide')return t('de_h');if(b.t==='plan')return t('pl_h');if(b.t==='code')return t('nc_h');if(b.t==='paper')return b.c[ES?1:0];if(b.t==='route')return ES?'El viaje del telegrama':'The telegram’s journey';return 'ROOM 40';}
@@ -664,7 +665,7 @@ function over(who,id){var ch=D.chars[who],line=ch.lines[id][ES?1:0],c=MAIN.query
 function panel(inner,noChart){quiet();setBg('room',true);ambience(true);hud('puzzle');lastOver={id:null,at:0};
  MAIN.innerHTML='<div class="layer"><div class="panel"><div class="coach" hidden role="status" aria-live="polite"><img alt=""><div><b></b><p></p></div><button class="rep" aria-label="Play again">🔊</button></div><div class="pwrap"><div class="pin">'+inner+'</div>'+(noChart?'':chartSide())+'</div></div></div>';var mc=MAIN.querySelector('.mchart');if(mc)mc.addEventListener('click',function(e){var b=e.target.closest('[data-ch]');if(b)playMorse(b.getAttribute('data-ch'),false);});return MAIN.querySelector('.pin');}
 function chartSide(){return '<aside class="mchart" aria-label="'+esc(t('chartm'))+'"><h4>'+esc(t('chartm'))+'</h4><div class="g">'+Object.keys(MORSE).map(function(k){return '<button data-ch="'+k+'">'+k+'<span>'+MORSE[k].replace(/\./g,'·').replace(/-/g,'–')+'</span></button>';}).join('')+'</div></aside>';}
-function tkey(p,html,skip){if(!D.teacher)return;var d=document.createElement('div');d.className='tkey';d.hidden=!tAns;d.innerHTML='<b>TEACHER</b> '+html+' <button class="pb">Skip puzzle ▸</button>';d.querySelector('button').addEventListener('click',skip||next);var w=p.parentNode;w.parentNode.insertBefore(d,w);}
+function tkey(p,html,skip){if(!D.teacher)return;var d=document.createElement('div');d.className='tkey';d.hidden=!tAns;d.innerHTML='<b>'+(DEV?'DEV':'TEACHER')+'</b> '+html+' <button class="pb">Skip puzzle ▸</button>';d.querySelector('button').addEventListener('click',skip||next);var w=p.parentNode;w.parentNode.insertBefore(d,w);}
 function contBtn(p){var row=document.createElement('div');row.className='row';row.innerHTML='<button class="pb go cont">'+t('cont2')+' ▸</button>';p.appendChild(row);var b=row.querySelector('button');b.addEventListener('click',next);advance=next;b.focus();}
 function rerender(p,html){p.innerHTML=html;return p;}
 
@@ -673,7 +674,7 @@ var LV=+(ls('r40cd_level')||1);if(!(LV>=0&&LV<=2))LV=1;
 var LVN=[['Trainee','Aprendiz'],['Operator','Operador'],['Chief codebreaker','Jefe de criptografía']],
  LVD=[['Slower code and hints right away','Código más lento y pistas desde el principio'],['Hints after two tries','Pistas después de dos intentos'],['Fewer hints. The codebook is in German only.','Menos pistas. El libro de códigos está solo en alemán.']];
 function T2(a){return a[ES?1:0];}
-var RPK='r40cd_report',RP={};try{RP=JSON.parse(ls(RPK)||'{}')||{};}catch(e){}
+var RPK=(D.teacher?'r40cd_treport':'r40cd_report'),RP={};try{RP=JSON.parse(ls(RPK)||'{}')||{};}catch(e){}
 function rp(k,v){RP[k]=v;ls(RPK,JSON.stringify(RP));}
 function levels(then){setBg('room',true);var p=panel('',true);
  p.innerHTML='<h3>'+t('lv_h')+'</h3><p>'+t('lv_p')+'</p><div class="lvs">'+LVN.map(function(n,i){return '<button class="pb lvb'+(i===LV?' go':'')+'" data-l="'+i+'"><b>'+esc(T2(n))+'</b><span>'+esc(T2(LVD[i]))+'</span></button>';}).join('')+'</div>';
@@ -681,7 +682,7 @@ function levels(then){setBg('room',true);var p=panel('',true);
  var g=p.querySelector('.go');if(g)g.focus();}
 function newGame(){ac();levels(function(){RP={};ls(RPK,'{}');rp('level',LV);intro(function(){go(0);});});}
 var CHAPS=[[0,['Berlin sends a message','Berlín envía un mensaje']],[5,['Learn the code','Aprende el código']],[13,['Four intercepts','Cuatro mensajes']],[29,['Hall’s problem','El problema de Hall']],[35,['Who must know?','¿Quién debe saberlo?']],[38,['The headlines and the number code','Los titulares y el código de números']],[46,['War, and what really happened','La guerra y lo que pasó de verdad']]];
-function reached(){return Math.max(+(ls('r40cd_max')||0),+(ls(SAVEK)||0));}
+function reached(){return D.teacher?B.length:Math.max(+(ls(MAXK)||0),+(ls(SAVEK)||0));}
 function chapters(){setBg('room',true);music('title');var p=panel('',true),mx=reached();
  p.innerHTML='<h3>'+t('chap')+'</h3><p class="small">'+t('chap_p')+'</p><div class="chs">'+CHAPS.map(function(c,i){var ok=c[0]<=mx;return '<button class="pb" data-c="'+c[0]+'"'+(ok?'':' disabled')+'>'+(i+1)+'. '+esc(T2(c[1]))+(ok?'':' 🔒')+'</button>';}).join('')+'</div><div class="row"><button class="pb" data-a="back">◂ '+t('title')+'</button></div>';
  p.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){ac();go(+b.getAttribute('data-c'));});});p.querySelector('[data-a=back]').addEventListener('click',title);}
@@ -695,7 +696,7 @@ var PLANS=[
 var PM=[['The Americans are warned','Los estadounidenses reciben el aviso'],['The Americans do not learn that Britain reads their cable','Los estadounidenses no descubren que Gran Bretaña lee su cable'],['Germany does not learn that its code is broken','Alemania no descubre que su código fue descifrado']];
 function plan(){var p=panel('',true),seen={};lastWho=null;
  p.innerHTML='<h3>'+t('pl_h')+'</h3><p>'+t('pl_p')+'</p><div class="plans">'+PLANS.map(function(x,i){return '<button class="pb" data-p="'+i+'">'+esc(T2(x.n))+'</button>';}).join('')+'</div><div class="pres" aria-live="polite"></div><div class="pw" hidden></div>';
- var res=p.querySelector('.pres'),pw=p.querySelector('.pw');
+ var res=p.querySelector('.pres'),pw=p.querySelector('.pw');tkey(p,'What Hall did: <span class="hintbox">'+esc(T2(PLANS[3].n))+'</span>');
  p.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-p'),x=PLANS[i];if(RP.plan===undefined||!Object.keys(seen).length)rp('plan',i);seen[i]=1;rp('plans',Object.keys(seen).length);
   p.querySelectorAll('[data-p]').forEach(function(o){o.classList.toggle('go',o===b);});
   res.innerHTML='<p>'+esc(T2(x.r))+'</p><ul class="mts">'+PM.map(function(m,k){return '<li class="'+(x.m[k]?'y':'n')+'"><b>'+(x.m[k]?'✓ '+t('yes'):'✕ '+t('no2'))+'</b> '+esc(T2(m))+'</li>';}).join('')+'</ul>'+(x.real?'':'<p class="small">'+t('pl_more')+'</p>');
@@ -737,6 +738,7 @@ function numcode(){var p=panel('',true),r=0,sel=0,got=[],tries=0,book=LV===0?BOO
  function win(b){fb(t('ok'),'ok');if(b)b.classList.add('go');p.querySelectorAll('.mcb,[data-a=st]').forEach(function(x){x.disabled=true;});sfx('right');
   if(r<RND.length-1){var row=document.createElement('div');row.className='row';row.innerHTML='<button class="pb go cont">'+t('cont2')+' ▸</button>';p.querySelector('.nc>div').appendChild(row);var c=row.firstChild,nx=function(){r++;sel=0;got=[];advance=null;music('puzzle');draw();};c.addEventListener('click',nx);advance=nx;c.focus();}
   else{rp('code',1);var d=document.createElement('p');d.innerHTML=esc(t('nc_real'));p.querySelector('.nc>div').appendChild(d);contBtn(p.querySelector('.nc>div'));}}
+ tkey(p,'1: 13605, 98092, 5905 → submarine war &nbsp; 2: 12137, 4458, 5905, 17166 → fight together &nbsp; 3: ARIZONA &nbsp; 4: no number for Arizona');
  draw();}
 function docs(){var o=el('<div class="docs" role="dialog" aria-modal="true" aria-label="'+esc(t('nc_doc'))+'"><button class="pb go" data-x>✕</button><div class="dg"><figure><button class="zm" title="'+esc(t('zoom'))+'"><img src="docs/telegram.jpg" alt="'+esc(t('dc_a1'))+'"></button><figcaption>'+esc(t('dc_1'))+'</figcaption></figure><figure><button class="zm" title="'+esc(t('zoom'))+'"><img src="docs/worksheet.jpg" alt="'+esc(t('dc_a2'))+'"></button><figcaption>'+esc(t('dc_2'))+'</figcaption></figure></div></div>');
  st.appendChild(o);o.querySelectorAll('.zm').forEach(function(z){z.addEventListener('click',function(){var g=o.querySelector('.dg'),on=z.classList.contains('big');o.querySelectorAll('figure').forEach(function(f){f.hidden=!on&&f!==z.parentNode;});z.classList.toggle('big',!on);g.classList.toggle('solo',!on);o.scrollTop=0;});});var x=o.querySelector('[data-x]');x.focus();function shut(){o.remove();document.removeEventListener('keydown',k,true);}function k(e){if(e.key==='Escape'){e.stopPropagation();shut();}}document.addEventListener('keydown',k,true);x.addEventListener('click',shut);}
@@ -811,9 +813,9 @@ function mapLabels(a){return a.map(function(w){return '<span class="'+w[0]+' '+w
 function cableMap(){return '<div class="wm" aria-hidden="true">'+mapLabels(CABL)+'</div>';}
 function warMap(){return '<div class="wm" aria-hidden="true"><div class="wl"><i class="a"></i>'+(ES?'Aliados':'Allies')+' &nbsp; <i class="c"></i>'+(ES?'Potencias Centrales':'Central Powers')+'</div>'+WARL.map(function(w){return '<span class="'+w[0]+' '+w[5]+'" style="'+w[4]+';animation-delay:'+w[1]+'s">'+w[ES?3:2]+'</span>';}).join('')+'</div>';}
 /* ---------- intro newsreel ---------- */
-function intro(then){clearTimeout(idleT);quiet();stopPlay();ambience(false);music(null,{fast:true});hud('title');advance=null;keyDown=null;var done=false;
+function intro(then,at){clearTimeout(idleT);quiet();stopPlay();ambience(false);music(null,{fast:true});hud('title');advance=null;keyDown=null;var done=false;
  MAIN.innerHTML='<div class="layer intro"><video playsinline preload="auto"><source src="intro.mp4" type="video/mp4"><source src="intro.webm" type="video/webm"></video><div class="grain"></div><div class="scratch"></div><div class="wmh"></div><div class="ict" aria-hidden="true"></div><div class="itl hidden" role="status" aria-live="polite"></div><div class="ibar"><button data-i="cc">CC</button><button data-i="skip">'+t('skipi')+' ▸▸</button></div></div>';
- var v=MAIN.querySelector('video'),cap=MAIN.querySelector('.itl'),cur=null,cc=ls('r40cd_cc')!=='off';
+ var v=MAIN.querySelector('video');if(at)v.addEventListener('loadedmetadata',function(){v.currentTime=at;},{once:true});var cap=MAIN.querySelector('.itl'),cur=null,cc=ls('r40cd_cc')!=='off';
  MAIN.querySelector('[data-i=cc]').setAttribute('aria-pressed',cc);
  function fin(){if(done)return;done=true;quiet();try{v.pause();}catch(e){}then();}
  var ict=MAIN.querySelector('.ict'),stall=false;
@@ -833,10 +835,15 @@ function intro(then){clearTimeout(idleT);quiet();stopPlay();ambience(false);musi
  advance=fin;var srcs=v.querySelectorAll('source');srcs[srcs.length-1].addEventListener('error',fin);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){fin();});
 }
 /* ---------- teacher: scene select ---------- */
-function scenes(){setBg('room',true);hud('puzzle');music('title');var p=panel('');
- p.innerHTML='<h3>Teacher · Scene select</h3><p class="small">Jump to any scene or puzzle. Students’ saved progress on this Chromebook is not changed until you play.</p><div class="sc">'+
-  '<button class="pb" data-b="intro">Intro film · The road to Room 40 (1914–1917)</button>'+D.scenes.map(function(s){return '<button class="pb" data-b="'+s[1]+'">'+esc(s[0])+'</button>';}).join('')+'<button class="pb" data-b="partner">Partner mode</button><button class="pb" data-b="title">◂ Title screen</button></div>';
- p.querySelectorAll('[data-b]').forEach(function(b){b.addEventListener('click',function(){ac();var v=b.getAttribute('data-b');if(v==='intro')intro(scenes);else if(v==='partner')partner();else if(v==='title')title();else go(+v);});});}
+var FILM=['Title','War map, 1914','Wilson','Cut cables map','U-boats','Lusitania','1916','Zimmermann','Room 40'];
+function scenes(){setBg('room',true);hud('puzzle');music('title');var p=panel('',true),b=function(k,v,l,on){return '<button class="pb'+(on?' go':'')+'" data-'+k+'="'+v+'">'+esc(l)+'</button>';};
+ p.innerHTML='<h3>'+(DEV?'Developer mode':'Teacher · Scene select')+'</h3><p class="small">Jump anywhere. Your progress here is saved apart from the student game.</p>'+
+  '<div class="lbl">Level</div><div class="row dv">'+LVN.map(function(n,i){return b('lv',i,n[0],i===LV);}).join('')+'</div><div class="lbl">Film</div><div class="dvg">'+D.intro.scenes.map(function(x,i){return b('fm',i,(i+1)+'. '+FILM[i]);}).join('')+'</div>'+
+  '<div class="lbl">Scenes and puzzles</div><div class="sc">'+D.scenes.map(function(x){return b('b',x[1],x[0]);}).join('')+b('b','partner','Partner mode')+b('b','report','Shift report')+b('b','credits','Credits')+'</div>'+
+  '<div class="lbl">Go to any screen</div><div class="row dv"><select class="pb" aria-label="Screen">'+B.map(function(x,i){return '<option value="'+i+'">'+i+' · '+x.t+' '+esc(x.id||(x.h&&x.h[0])||x.img||'')+'</option>';}).join('')+'</select>'+b('b','jump','Go')+'</div><div class="row dv">'+b('b','wipe','Clear my saved game')+b('b','title','◂ Title screen')+'</div>';
+ p.querySelectorAll('[data-lv]').forEach(function(x){x.addEventListener('click',function(){LV=+x.getAttribute('data-lv');ls('r40cd_level',String(LV));scenes();});});
+ p.querySelectorAll('[data-fm]').forEach(function(x){x.addEventListener('click',function(){ac();intro(scenes,D.intro.scenes[+x.getAttribute('data-fm')][1]+.05);});});
+ p.querySelectorAll('[data-b]').forEach(function(x){x.addEventListener('click',function(){ac();var v=x.getAttribute('data-b');if(v==='partner')partner();else if(v==='report')report();else if(v==='credits')credits(scenes);else if(v==='title')title();else if(v==='jump')go(+p.querySelector('select').value);else if(v==='wipe'){[SAVEK,OLDK,MAXK,RPK].forEach(function(k){ls(k,null);});RP={};x.textContent='Cleared';}else go(+v);});});}
 /* ---------- boot screen + opening montage ---------- */
 /* ---------- boot: loading bar, then the classic "turn on your speakers" box (the click unlocks sound) ---------- */
 function boot(){HUD.innerHTML='';setBg(null);status(t('loading'));MAIN.innerHTML='<div class="layer" style="background:#000"></div>';
@@ -866,8 +873,8 @@ function title(){stopSting();quiet();stopPlay();ambience(false);music('title');s
  var sv=ls(SAVEK),has=sv!==null&&sv!=='';
  var btn=function(a,ic,lab,dis,wide){return '<button class="b95'+(wide?' wide':'')+'" data-a="'+a+'"'+(dis?' disabled':'')+'><span class="gi">'+ic+'</span>'+esc(lab)+'</button>';};
  MAIN.innerHTML='<div class="layer t95"><div class="col"><div style="background-image:url('+D.img.hall+')"></div><div style="background-image:url('+D.img.room+');opacity:.8"></div><div style="background-image:url('+D.img.zimm+')"></div></div><div class="shade2"></div>'+
-  '<div class="logo"><div class="pres">'+t('kick')+'</div><h1>ROOM 40</h1><br><span class="sub">'+esc(t('sub'))+'</span>'+(D.teacher?'<span class="te">TEACHER EDITION</span>':'')+'</div>'+
-  '<div class="panel95">'+(D.teacher?btn('scn','✎','Teacher · Scene select',false,true):'')+btn('new','►',t('newg'))+btn('cont','↻',t('cont'),!has)+btn('chap','≡',t('chap'))+btn('rep','✓',t('rep'))+btn('hist','▣',t('hist'))+btn('part','✉',t('part'))+btn('cred','★',t('cred'))+btn('lang','¶',t('lang'))+btn('hub','◂',t('hub'),false,true)+'</div>'+
+  '<div class="logo"><div class="pres">'+t('kick')+'</div><h1>ROOM 40</h1><br><span class="sub">'+esc(t('sub'))+'</span>'+(D.teacher?'<span class="te">'+(DEV?"DEVELOPER MODE":"TEACHER EDITION")+'</span>':'')+'</div>'+
+  '<div class="panel95">'+(D.teacher?btn('scn','✎',DEV?'Developer mode':'Teacher · Scene select',false,true):'')+btn('new','►',t('newg'))+btn('cont','↻',t('cont'),!has)+btn('chap','≡',t('chap'))+btn('rep','✓',t('rep'))+btn('hist','▣',t('hist'))+btn('part','✉',t('part'))+btn('cred','★',t('cred'))+btn('lang','¶',t('lang'))+btn('hub','◂',t('hub'),false,true)+'</div>'+
   '<div class="ver">'+esc(t('ver'))+' · © 2026 ShadowDog Digital Studios</div></div>';
  var q=function(a){return MAIN.querySelector('[data-a='+a+']');};
  q('new').addEventListener('click',newGame);q('chap').addEventListener('click',function(){ac();chapters();});q('rep').addEventListener('click',function(){ac();report();});
