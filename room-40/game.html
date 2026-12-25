@@ -251,7 +251,7 @@ body{background:#008080}
 #cab{width:auto;padding:0;background:#000;border-radius:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;padding:2px}
 #stage{border-radius:0}
 .w95s{display:flex;gap:.3cqw;margin-top:.3cqw;font:400 1.2cqw/1 "MS Sans Serif","Microsoft Sans Serif",Tahoma,Arial,sans-serif}
-.w95s span{padding:.4cqw .6cqw;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;white-space:nowrap;overflow:hidden}
+.w95s span{color:#1a1a1a;padding:.4cqw .6cqw;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;white-space:nowrap;overflow:hidden}
 .w95s span:first-child{flex:1}
 #win.shade #cab,#win.shade .w95s,#win.shade .w95m{display:none}
 #win:fullscreen{width:100vw;height:100vh;padding:.3cqw;display:flex;flex-direction:column;justify-content:center;background:#c0c0c0}
@@ -346,7 +346,7 @@ var MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'.
 var REV={};for(var k in MORSE)REV[MORSE[k]]=k;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
 var ES=(ls('r40cd_lang')||ls('pp_lang'))==='es';
-var U={newg:['New game','Juego nuevo'],cont:['Continue','Continuar'],part:['Partner mode','Modo con compañero'],cred:['Credits','Créditos'],lang:['Español','English'],
+var U={newg:['New game','Juego nuevo'],cont:['Continue','Continuar'],part:['Partner mode','Modo con compañero'],cred:['Credits','Créditos'],lang:['Español','English'],hub:['Back to Unit 4','Volver a la Unidad 4'],
  savef:['Save to file','Guardar en archivo'],loadf:['Load from file','Cargar archivo'],kick:['SHADOWDOG DIGITAL STUDIOS PRESENTS','SHADOWDOG DIGITAL STUDIOS PRESENTA'],
  sub:['The Zimmermann Telegram · 1917','El telegrama Zimmermann · 1917'],click:['click to continue','haz clic para continuar'],
  voice:['VOICE','VOZ'],auto:['AUTO','AUTO'],skip:['SKIP ▸▸','SALTAR ▸▸'],menu:['MENU','MENÚ'],chart:['CHART','TABLA'],
@@ -470,9 +470,10 @@ function setMusic(on){musicOn=on;ls('r40cd_music',musicOn?'on':'off');var w=MU.w
 function setVoice(on){voiceOn=on;ls('r40cd_voice',voiceOn?'on':'off');if(!voiceOn)quiet();var b=HUD.querySelector('[data-h=voice]');if(b)b.setAttribute('aria-pressed',voiceOn);}
 function howTo(){msgbox(t('howh'),U.howp[ES?1:0].map(function(x){return '<p>'+esc(x)+'</p>';}).join(''),[['OK',null]],'info');}
 function about(){msgbox(t('abouth'),'<p><b style="font-size:2.2cqw;font-family:Georgia,serif;font-style:italic">ROOM 40</b><br>'+esc(t('sub'))+'</p><p>'+esc(t('ver'))+'</p><p>© 2026 ShadowDog Digital Studios.<br>All Rights Reserved.</p><p style="color:#404040">'+esc(t('lic'))+'</p>',[['OK',null]],'info');}
-var MENUS={game:[['newg',function(){ac();intro(function(){go(0);});}],['hist',function(){ac();intro(title);}],['cont',function(){var sv=ls(SAVEK);if(sv!==null&&sv!=='')go(checkpoint(+sv||0));},function(){var sv=ls(SAVEK);return sv!==null&&sv!=='';}],['part',function(){ac();partner();}],'-',['savef',saveFile],['loadf',loadFile],'-',['mainmenu',title],['exitg',function(){confirmExit();}]],
+var MENUS={game:[['newg',function(){ac();intro(function(){go(0);});}],['hist',function(){ac();intro(title);}],['cont',function(){var sv=ls(SAVEK);if(sv!==null&&sv!=='')go(checkpoint(+sv||0));},function(){var sv=ls(SAVEK);return sv!==null&&sv!=='';}],['part',function(){ac();partner();}],'-',['savef',saveFile],['loadf',loadFile],'-',['mainmenu',title],['exitg',function(){confirmExit();}],'-',['hub',toHub]],
  opt:[['m_mus',function(){setMusic(!musicOn);},null,function(){return musicOn;}],['m_voice',function(){setVoice(!voiceOn);},null,function(){return voiceOn;}],'-',['lang',function(){ES=!ES;ls('r40cd_lang',ES?'es':'en');document.documentElement.lang=ES?'es':'en';buildMenuBar();title();}]],
  help:[['howh',howTo],['chartm',function(){CH.classList.add('open');}],'-',['abouth',about]]};
+function toHub(){location.href='../index.html';}
 function confirmExit(){msgbox('ROOM 40',t('exitq'),[[t('yes'),title],[t('no'),null,true]],'q');}
 function closeMenus(){var d=document.querySelector('.w95dd');if(d)d.remove();document.querySelectorAll('.w95m .mi').forEach(function(m){m.classList.remove('open');});}
 function buildMenuBar(){var mb=document.getElementById('w95m');if(!mb)return;
@@ -744,13 +745,14 @@ function title(){stopSting();quiet();stopPlay();ambience(false);music('title');s
  var btn=function(a,ic,lab,dis,wide){return '<button class="b95'+(wide?' wide':'')+'" data-a="'+a+'"'+(dis?' disabled':'')+'><span class="gi">'+ic+'</span>'+esc(lab)+'</button>';};
  MAIN.innerHTML='<div class="layer t95"><div class="col"><div style="background-image:url('+D.img.hall+')"></div><div style="background-image:url('+D.img.room+');opacity:.8"></div><div style="background-image:url('+D.img.zimm+')"></div></div><div class="shade2"></div>'+
   '<div class="logo"><div class="pres">'+t('kick')+'</div><h1>ROOM 40</h1><br><span class="sub">'+esc(t('sub'))+'</span>'+(D.teacher?'<span class="te">TEACHER EDITION</span>':'')+'</div>'+
-  '<div class="panel95">'+(D.teacher?btn('scn','✎','Teacher · Scene select',false,true):'')+btn('new','►',t('newg'))+btn('cont','↻',t('cont'),!has)+btn('hist','▣',t('hist'))+btn('part','✉',t('part'))+btn('cred','★',t('cred'))+btn('lang','¶',t('lang'))+'</div>'+
+  '<div class="panel95">'+(D.teacher?btn('scn','✎','Teacher · Scene select',false,true):'')+btn('new','►',t('newg'))+btn('cont','↻',t('cont'),!has)+btn('hist','▣',t('hist'))+btn('part','✉',t('part'))+btn('cred','★',t('cred'))+btn('lang','¶',t('lang'))+btn('hub','◂',t('hub'),false,true)+'</div>'+
   '<div class="ver">'+esc(t('ver'))+' · © 2026 ShadowDog Digital Studios</div></div>';
  var q=function(a){return MAIN.querySelector('[data-a='+a+']');};
  q('new').addEventListener('click',function(){ac();intro(function(){go(0);});});
  q('hist').addEventListener('click',function(){ac();intro(title);});
  if(q('scn'))q('scn').addEventListener('click',function(){ac();scenes();});
  q('cont').addEventListener('click',function(){ac();go(checkpoint(+ls(SAVEK)||0));});
+ q('hub').addEventListener('click',toHub);
  q('part').addEventListener('click',function(){ac();partner();});
  q('cred').addEventListener('click',function(){ac();credits(title);});
  q('lang').addEventListener('click',function(){ES=!ES;ls('r40cd_lang',ES?'es':'en');document.documentElement.lang=ES?'es':'en';buildMenuBar();title();});
