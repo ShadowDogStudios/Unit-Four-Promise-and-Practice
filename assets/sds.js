@@ -510,8 +510,8 @@
       var b = e.target.closest('[data-r]'); if (!b || !reading) return;
       if (b.dataset.r === 'stop') stopRead();
       if (b.dataset.r === 'pause') {
-        if (reading.audio) { if (reading.audio.paused) { reading.audio.play(); b.textContent = 'Pause'; } else { reading.audio.pause(); b.textContent = 'Resume'; } return; }
-        if (synth.paused) { synth.resume(); reading.paused = false; b.textContent = 'Pause'; } else { synth.pause(); reading.paused = true; b.textContent = 'Resume'; }
+        if (reading.audio) { if (reading.audio.paused) { reading.audio.play(); b.textContent = lang() === 'es' ? 'Pausa' : 'Pause'; } else { reading.audio.pause(); b.textContent = lang() === 'es' ? 'Seguir' : 'Resume'; } return; }
+        if (synth.paused) { synth.resume(); reading.paused = false; b.textContent = lang() === 'es' ? 'Pausa' : 'Pause'; } else { synth.pause(); reading.paused = true; b.textContent = lang() === 'es' ? 'Seguir' : 'Resume'; }
       }
     });
     document.addEventListener('sds:slide', stopRead);

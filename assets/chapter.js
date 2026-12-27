@@ -19,6 +19,19 @@
       r.setEndAfter(p.lastChild); var q = document.createElement('p'); q.appendChild(r.extractContents()); p.parentNode.insertBefore(q, p.nextSibling); return q; }
     return null;
   }
+  /* Spanish reading: one list per slide, in the order of its headings and paragraphs. A paragraph mark starts a new paragraph.
+     The recordings are in English, so a translated slide uses the device's own Spanish voice. */
+  if (es && window.CHX_ES) {
+    slides.forEach(function (s) {
+      var a = window.CHX_ES[s.getAttribute('data-title')], e = s.querySelectorAll('.sl-text h2,.sl-text p:not(.no-print)');
+      if (a && a.length === e.length) a.forEach(function (h, i) { var at = e[i]; h.split('\u00b6').forEach(function (t, k) { var q = at; if (k) { q = el('p'); at.parentNode.insertBefore(q, at.nextSibling); at = q; } q.innerHTML = t; q.setAttribute('data-es', '1'); }); });
+      else if (a) return;
+      s.removeAttribute('data-narr'); s.removeAttribute('data-narr-t');
+    });
+    var bw = document.createTreeWalker(document.querySelector('.deck-bar'), NodeFilter.SHOW_TEXT), bn, D = window.SDS_ES || {};
+    while ((bn = bw.nextNode())) { var bt = bn.nodeValue.replace(/\s+/g, ' ').trim(); if (D[bt]) bn.nodeValue = (/^\s/.test(bn.nodeValue) ? ' ' : '') + D[bt]; }
+    window.addEventListener('load', function () { [].forEach.call(document.querySelectorAll('.dots button'), function (b, i) { b.setAttribute('aria-label', 'Diapositiva ' + (i + 1)); }); });
+  }
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   var MAKE = {
     nums: function (o) { var d = el('div', 'nums'); o.items.forEach(function (i) { var b = el('div', '', '<b></b><span></span>'), t = b.firstChild; t.textContent = (i.pre || '') + (i.show || fmt(i.n)) + (L(i.post) || ''); if (i.n) { t.dataset.n = i.n; t.dataset.a = i.pre || ''; t.dataset.z = L(i.post) || ''; t.dataset.f = i.show ? '1' : ''; } b.lastChild.textContent = L(i.t); d.appendChild(b); }); return d; },
