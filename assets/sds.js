@@ -542,7 +542,7 @@
         while ((n = w.nextNode())) {
           var m = re.exec(n.nodeValue); if (!m) continue;
           var after = n.splitText(m.index); after.splitText(m[1].length);
-          var b = document.createElement('button'); b.type = 'button'; b.className = 'term-def'; b.setAttribute('data-term', term.t); b.setAttribute('aria-label', m[1] + ' — show definition');
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'term-def'; b.setAttribute('data-term', term.t); b.setAttribute('aria-label', m[1] + (lang() === 'es' ? ' — ver definición' : ' — show definition'));
           after.parentNode.insertBefore(b, after); b.appendChild(after);
           used[term.t.toLowerCase()] = 1; break;
         }

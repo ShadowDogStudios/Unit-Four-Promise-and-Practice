@@ -13,6 +13,7 @@
   function by(t) { return slides.filter(function (s) { return s.getAttribute('data-title') === t; })[0]; }
   /* start a new paragraph at a phrase; the words and their order stay the same */
   function split(p, phrase) {
+    if (p.hasAttribute('data-es')) return null; // Spanish paragraphs are already divided
     var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, at;
     while ((n = w.nextNode())) { at = n.nodeValue.indexOf(phrase); if (at < 0) continue;
       var r = document.createRange(); if (at === 0 && n.parentNode !== p) r.setStartBefore(n.parentNode); else r.setStart(n, at);
