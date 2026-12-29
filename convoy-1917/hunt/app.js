@@ -1,4 +1,4 @@
-/* Listen for the U-boat. Unit 4 deep dive and game (Chapter 4, next to Convoy 1917).
+/* Listen for the U-boat. Unit 4 deep dive and game (Chapter 5, next to Convoy 1917).
    © 2026 ShadowDog Digital Studios. All Rights Reserved. */
 (function () {
   'use strict';
@@ -98,7 +98,7 @@
   function cover() {
     nc(); var c = nw();
     return '<section class="slide bt-sec bt-cover" id="s-cover" data-sec="cover" aria-labelledby="cv-h">' +
-      '<div class="cv-grid"><div class="cv-txt"><p class="cv-kick">' + T('Unit 4 deep dive and game · Chapter 4', 'Unidad 4, a fondo y juego · Capítulo 4') + '</p>' +
+      '<div class="cv-grid"><div class="cv-txt"><p class="cv-kick">' + T('Unit 4 deep dive and game · Chapter 5', 'Unidad 4, a fondo y juego · Capítulo 5') + '</p>' +
       '<h1 id="cv-h"' + c + '>' + esc(C.title) + '</h1><p class="cv-deck"' + c + '>' + esc(C.deck) + '</p>' + lis(C.title) +
       '<div data-hl="hx-cover"><p class="cv-lede"' + c + '>' + esc(C.opening) + '</p></div>' +
       '<div class="cv-q"><p class="cv-ql">' + T('The question', 'La pregunta') + '</p><p class="cv-qq"' + c + '>' + esc(C.question) + '</p></div>' +
