@@ -121,13 +121,13 @@
     return idx;
   }
   async function hash(code) {
-    var norm = LOCK.salt + String(code).toLowerCase().replace(/\s+/g, '');
+    var norm = LOCK.salt + String(code).toLowerCase().replace(/[^a-z0-9]/g, '');
     var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(norm));
     return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('').slice(0, 24);
   }
   async function masterTag(code) {
     try {
-      var enc = new TextEncoder(), km = await crypto.subtle.importKey('raw', enc.encode(String(code).toLowerCase().replace(/\s+/g, '')), 'PBKDF2', false, ['deriveBits']);
+      var enc = new TextEncoder(), km = await crypto.subtle.importKey('raw', enc.encode(String(code).toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']);
       var k = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: Uint8Array.from(atob('7ZJk3Hu7yc0PZh+Mv6ahlw=='), function (c) { return c.charCodeAt(0); }), iterations: 210000, hash: 'SHA-256' }, km, 256));
       var t = enc.encode('|mv|' + LOCK.salt), all = new Uint8Array(k.length + t.length); all.set(k); all.set(t, k.length);
       return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', all))).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('').slice(0, 8);
@@ -166,7 +166,7 @@
         err.textContent = 'Checking…';
         if (await masterTag(v) === LOCK.mv) { store(KEY_UNLOCK, 'm:' + LOCK.mv); return open(); }
       }
-      err.textContent = 'That code did not work. Check it with your teacher.';
+      err.textContent = 'That code did not work here. This is the student site, so it takes a class code. Check it with your teacher.';
       input.select();
     });
     function open() { if (document.body.getAttribute('data-page') === 'u4-flipbook') { location.reload(); return; } el.remove(); document.documentElement.classList.remove('locked'); }
