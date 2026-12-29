@@ -259,7 +259,7 @@
 .nb-l.on::before{width:9px;height:9px;border:0;background:currentColor}
 .nb-l::after{content:attr(data-t)}
 .nb-l:hover{background:#f3efe6}.nb-l.on{background:#F6DE84;border-color:#C9A72A;color:#111}
-.nb-l[hidden]{display:none}
+.nb-l[hidden]{display:none!important}
 .cv-deck+.nb-l{margin-top:14px}.xr-hd .nb-l,.dis+.nb-l,.hist+.nb-l,.tb h3+.nb-l{display:flex;width:max-content}.tb h3+.nb-l{margin:0 0 10px}.dis+.nb-l,.hist+.nb-l{margin:8px 0 14px}
 ::highlight(xr-narr){background:#F6DE84;color:#111}
 .nw-now{outline:2px solid #F6DE84;outline-offset:3px}
