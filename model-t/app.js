@@ -128,7 +128,7 @@
   function carSec() {
     var si = 1, s = ST[si];
     return open(si, 'xr-car') + '<div class="two"><div class="two-a">' + stageSlot('car') +
-      bar('<button type="button" class="btn primary car-open" id="car-open" aria-pressed="false">' + esc(s.openB) + '</button>') + '<p class="guess">' + esc(s.guess) + '</p></div>' +
+      bar('<button type="button" class="btn primary car-open" id="car-open" aria-pressed="false">' + esc(s.openB) + '</button>') + '<p class="guess">' + esc(s.guess) + '</p>' + fig('fill', 'xr-set', s.figNote) + '</div>' +
       '<div class="two-b"><div class="pt"><h3>' + esc(s.partsH) + '</h3><p class="chk-d">' + esc(s.partsD) + '</p><div class="pt-b no-print" role="group" aria-label="' + esc(s.partsH) + '">' + PARTS.map(function (k) { return '<button type="button" class="btn sm" data-part="' + k + '" aria-pressed="false">' + esc(C.labels[k]) + '</button>'; }).join('') + '</div><p class="pt-t" id="pt-t" aria-live="polite" hidden></p><p class="no-print"><button type="button" class="btn sm" id="pt-all" hidden>' + esc(s.allB) + '</button></p></div>' +
       '<div data-hl="xr-' + s.id + '">' + blocks(s) + '</div></div></div>' + close(si);
   }
@@ -161,7 +161,7 @@
   }
   function warSec() {
     var si = 5, s = ST[si];
-    return open(si, 'xr-crew') + '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '<p class="no-print"><a class="btn" href="../xray-car/index.html">' + esc(s.link) + '</a></p></div><div class="two-a">' + fig('fill', 'fg-side', s.figNote) + '</div></div>' + close(si);
+    return open(si, 'xr-crew') + '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '<p class="no-print"><a class="btn" href="../xray-car/index.html">' + esc(s.link) + '</a></p></div><div class="two-a">' + fig('fordint', 'fg-side', s.figNote) + '</div></div><div class="wp">' + ['oscar', 'jones', 'amb'].map(function (k) { return fig(k, '', s.pics[k]); }).join('') + '</div>' + close(si);
   }
   function sourceSec() {
     var si = 6, s = ST[si];

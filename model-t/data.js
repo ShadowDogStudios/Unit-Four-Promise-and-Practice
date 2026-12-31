@@ -88,6 +88,50 @@ window.FORDT={
     "en": "Men in white aprons stand at tables and work on hogs that hang from a rail above them.",
     "es": "Hombres con delantal blanco trabajan en mesas con cerdos que cuelgan de un riel."
    }
+  },
+  "oscar": {
+   "f": "img/oscar.jpg",
+   "w": 901,
+   "h": 589,
+   "en": "On the deck of the Oscar II — photograph, Bain News Service, December 1915, No known restrictions on publication (Library of Congress)",
+   "es": "En la cubierta del Oscar II — fotografía, Bain News Service, diciembre de 1915, Sin restricciones de publicación conocidas (Biblioteca del Congreso)",
+   "alt": {
+    "en": "The wet deck of a steamship with lifeboats, ropes and a tall funnel. A city is across the water.",
+    "es": "La cubierta mojada de un barco de vapor con botes, cuerdas y una chimenea alta. Hay una ciudad al otro lado del agua."
+   }
+  },
+  "jones": {
+   "f": "img/jones.jpg",
+   "w": 619,
+   "h": 614,
+   "en": "Dr. Jenkin L. Jones and his wife — photograph, Bain News Service, December 1915, No known restrictions on publication (Library of Congress)",
+   "es": "El Dr. Jenkin L. Jones y su esposa — fotografía, Bain News Service, diciembre de 1915, Sin restricciones de publicación conocidas (Biblioteca del Congreso)",
+   "alt": {
+    "en": "A woman in a feathered hat and a man with a long white beard stand on a ship’s deck.",
+    "es": "Una mujer con sombrero de plumas y un hombre de barba blanca y larga están en la cubierta de un barco."
+   }
+  },
+  "fordint": {
+   "f": "img/fordint.jpg",
+   "w": 881,
+   "h": 587,
+   "en": "Henry Ford interviewed — photograph, Bain News Service, December 2, 1915, No known restrictions on publication (Library of Congress)",
+   "es": "Entrevista a Henry Ford — fotografía, Bain News Service, 2 de diciembre de 1915, Sin restricciones de publicación conocidas (Biblioteca del Congreso)",
+   "alt": {
+    "en": "About a dozen men in suits stand close together in a doorway. Some hold hats.",
+    "es": "Una docena de hombres con traje están juntos en una puerta. Algunos llevan el sombrero en la mano."
+   }
+  },
+  "amb": {
+   "f": "img/amb.jpg",
+   "w": 891,
+   "h": 507,
+   "en": "Small American Red Cross Ford ambulances leave the garage — photograph, July 1918, No known restrictions on publication (Library of Congress)",
+   "es": "Ambulancias Ford pequeñas de la Cruz Roja Americana salen del garaje — fotografía, julio de 1918, Sin restricciones de publicación conocidas (Biblioteca del Congreso)",
+   "alt": {
+    "en": "Two small closed ambulances turn out of a brick garage onto a stone street.",
+    "es": "Dos ambulancias pequeñas y cerradas salen de un garaje de ladrillo a una calle de piedra."
+   }
   }
  },
  "src": {
@@ -291,6 +335,7 @@ window.FORDT={
     "openB": "Take it apart",
     "shutB": "Put it together",
     "allB": "See all the parts",
+    "figNote": "A real chassis in the factory. Find the tank, the motor, the dash and the radiator. The driver sits on the gas tank.",
     "parts": {
      "frame": "Two long steel rails hold up everything else. A spring goes across the car at each end.",
      "axles": "The wheels turn on the axles. The shaft from the motor turns the rear axle.",
@@ -584,8 +629,13 @@ window.FORDT={
       "t": "Workers put a light wooden body on a Model T chassis. It was cheap and easy to fix. If it got stuck in a shell hole, a few soldiers could lift it out. By November 1, 1918, 4,362 of them had been shipped overseas."
      }
     ],
-    "fig": "fill",
-    "figNote": "A plain chassis like this one could become a family car, a truck or an ambulance.",
+    "fig": "fordint",
+    "figNote": "Henry Ford meets reporters two days before the Peace Ship sailed.",
+    "pics": {
+     "oscar": "The Peace Ship was a steamship named Oscar II.",
+     "jones": "Jenkin Lloyd Jones of Chicago and his wife. Both were on the list of passengers.",
+     "amb": "Ford ambulances in 1918. Compare them with the car in station 2."
+    },
     "link": "See another war car: The X-ray Car",
     "r": [
      "HF",
@@ -881,6 +931,7 @@ window.FORDT={
     "openB": "Desarmar",
     "shutB": "Armar",
     "allB": "Ver todas las piezas",
+    "figNote": "Un chasis real en la fábrica. Busca el tanque, el motor, el tablero y el radiador. El conductor va sentado sobre el tanque.",
     "parts": {
      "frame": "Dos largueros de acero sostienen todo lo demás. Un resorte cruza el auto en cada extremo.",
      "axles": "Las ruedas giran en los ejes. La flecha que viene del motor mueve el eje trasero.",
@@ -1174,8 +1225,13 @@ window.FORDT={
       "t": "Ponían una carrocería ligera de madera sobre un chasis Modelo T. Era barata y fácil de reparar. Si se atascaba en un hoyo de bomba, unos cuantos soldados podían sacarla. Para el 1 de noviembre de 1918 habían enviado 4,362 al extranjero."
      }
     ],
-    "fig": "fill",
-    "figNote": "Un chasis como este podía ser un auto familiar, un camión o una ambulancia.",
+    "fig": "fordint",
+    "figNote": "Henry Ford habla con reporteros dos días antes de que saliera el Barco de la Paz.",
+    "pics": {
+     "oscar": "El Barco de la Paz era un barco de vapor llamado Oscar II.",
+     "jones": "Jenkin Lloyd Jones, de Chicago, y su esposa. Los dos estaban en la lista de pasajeros.",
+     "amb": "Ambulancias Ford en 1918. Compáralas con el auto de la estación 2."
+    },
     "link": "Mira otro auto de la guerra: El auto de rayos X",
     "r": [
      "HF",
