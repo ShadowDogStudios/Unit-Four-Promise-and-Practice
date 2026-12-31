@@ -56,17 +56,6 @@ window.FORDT={
     "es": "Dos hombres con ropa de trabajo guían un motor que cuelga de cadenas sobre un bastidor en rieles."
    }
   },
-  "flywheel": {
-   "f": "img/flywheel.jpg",
-   "w": 513,
-   "h": 626,
-   "en": "Workers at the end of the flywheel magneto line, the first moving line at Ford, from Arnold and Faurote, Ford Methods and the Ford Shops, 1915, page 109 — photograph, No known copyright restrictions (Internet Archive)",
-   "es": "Trabajadores al final de la línea del magneto del volante, la primera línea móvil de Ford, del libro de Arnold y Faurote, Ford Methods and the Ford Shops, 1915, página 109 — fotografía, Sin restricciones de derechos conocidas (Internet Archive)",
-   "alt": {
-    "en": "Four men stand close together at a high narrow track and work on round metal parts.",
-    "es": "Cuatro hombres trabajan muy juntos en una vía alta y angosta con piezas redondas de metal."
-   }
-  },
   "crowd": {
    "f": "img/crowd.jpg",
    "w": 1047,
