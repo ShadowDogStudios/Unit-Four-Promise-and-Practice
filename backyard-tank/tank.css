@@ -253,4 +253,4 @@
 @media print{.nb-l,.bt-nb,.bt-auto{display:none!important}}
 
 /* keeps the 3D picture whole while it scrolls under this bar */
-.bt-stubs{will-change:transform}
+.bt-stubs{background:rgba(244,246,240,.985)}

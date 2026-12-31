@@ -276,11 +276,11 @@
 .xr-source .fig,.xr-source .src-a{max-width:460px}
 @media (max-width:1020px){.bl-g,.lf{grid-template-columns:1fr}.bl-say{min-height:0}}
 @media (max-width:760px){.pc-g{grid-template-columns:1fr;gap:20px}.pc-row{height:150px}.pc-now{gap:6px 22px}.wy-r b{white-space:normal;flex:0 1 auto;min-width:7em}.wy-b{flex-shrink:1}}
-.st3-view canvas{will-change:transform}
+
 /* phones: the tool buttons sit in one row at the bottom, clear of the part buttons */
 @media (max-width:600px){.tools-dock{flex-direction:row;left:6px;right:6px;bottom:6px;gap:4px;justify-content:flex-end}.tools-dock .btn{padding:0 7px;font-size:11.5px;min-height:34px}main{padding-bottom:52px}.pc-now{grid-template-columns:auto auto}#bl-again{margin-top:12px}}
 #bl-again{margin-top:12px}
 #pc-y{white-space:nowrap}
 
 /* keeps the 3D picture whole while it scrolls under this bar */
-.xr-stubs{will-change:transform}
+.xr-stubs{background:rgba(244,246,240,.985)}
