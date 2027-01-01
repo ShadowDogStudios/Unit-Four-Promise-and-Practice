@@ -137,6 +137,8 @@ window.FORDT={
  "src": {
   "AF": "Horace Lucien Arnold and Fay Leone Faurote, Ford Methods and the Ford Shops (New York: The Engineering Magazine Company, 1915), pages 29, 59–61, 109–112 and 135–154. archive.org/details/fordmethodsandf00faurgoog",
   "HF": "Henry Ford with Samuel Crowther, My Life and Work (Garden City, New York: Doubleday, Page, 1922), chapters 4, 5, 7, 8, 9, 10 and 17. Project Gutenberg ebook 7213, gutenberg.org/ebooks/7213",
+  "FM": "Ford Motor Company, Ford Manual for Owners and Operators of Ford Cars (Detroit, 1914), answers 8 to 19, 23 to 25 and 86 to 95. archive.org/details/ford-manual-1914",
+  "PG": "Victor W. Pagé, The Model T Ford Car: Its Construction, Operation and Repair (New York: Norman W. Henley, 1915), pages 54 and 103–114, and on back kick. archive.org/details/modeltfordcarits00pagrich",
   "WL": "“Letter to Henry Ford from the Wife of an Assembly Line Worker,” January 23, 1914. The Henry Ford, object 64.167.1.94. thehenryford.org/collections-and-research/digital-collections/artifact/75234",
   "TH": "The Henry Ford, “Ford’s Five-Dollar Day” and “Sociological Department and English School.” thehenryford.org/collections-and-research/digital-resources/popular-topics/sociological-department",
   "CO": "Ford Motor Company, “Black-Era Model T Gives Way to Variety of Colors,” October 2021. at.ford.com",
@@ -232,7 +234,7 @@ window.FORDT={
  "en": {
   "title": "The Car That Changed Everything",
   "deck": "Detroit, 1914. A car gets cheaper, a job gets faster, and Americans start to live and work in a new way.",
-  "opening": "In 1908 a car was a rare sight in most of the United States. In 1920 there were more than nine million cars and trucks. One simple black car did much of that work: the Ford Model T. In this deep dive you will take one apart, put one together on a moving line, and decide if you would take a job there.",
+  "opening": "In 1908 a car was a rare sight in most of the United States. In 1920 there were more than nine million cars and trucks. One simple black car did much of that work: the Ford Model T. In this deep dive you will take one apart, start its engine, put one together on a moving line, and decide if you would take a job there.",
   "question": "How did one car change the way Americans worked and lived?",
   "skill": "Skill: cause and effect",
   "skillNote": "You will use numbers, photographs and two people’s words from the time. Look for what each change caused, who gained, and who paid a cost.",
@@ -246,7 +248,25 @@ window.FORDT={
    "dash": "Dash and steering",
    "radiator": "Radiator",
    "wheels": "Wheels",
-   "body": "Body and top"
+   "body": "Body and top",
+   "lever": "Hand lever",
+   "prime": "Priming wire",
+   "spark": "Spark lever",
+   "throt": "Gas lever",
+   "sw": "Switch",
+   "starter": "Crank",
+   "piston": "Piston",
+   "valves": "Valves",
+   "plug": "Spark plug",
+   "crank": "Crankshaft",
+   "cam": "Camshaft gear",
+   "fly": "Flywheel",
+   "planets": "Triple gears",
+   "revd": "Reverse drum",
+   "lowd": "Low drum",
+   "braked": "Brake drum",
+   "clutch": "Clutch plates",
+   "shaft": "To the back wheels"
   },
   "stations": [
    {
@@ -363,6 +383,145 @@ window.FORDT={
       ],
       "a": 3,
       "why": "The 1914 Model T had no electric starter. The driver turned the crank under the radiator by hand."
+     }
+    ],
+    "wq": []
+   },
+   {
+    "id": "drive",
+    "nav": "Start it up",
+    "h": "Start it and drive it",
+    "dq": "What did a driver have to do before the car would move?",
+    "tabs": [
+     "1. Start the engine",
+     "2. Inside the engine",
+     "3. Pedals and gears"
+    ],
+    "blocks": [
+     {
+      "h": "No start button",
+      "t": "In 1914 a driver started the engine by hand. Ford’s manual for owners gave the steps in order. Do them here. The body is off the car so that you can see every control."
+     },
+     {
+      "h": "Four moves, over and over",
+      "t": "Inside the engine a piston makes four moves. It pulls in gas and air. It squeezes them. A spark makes them burn, and that pushes the piston down hard. Then the piston pushes the smoke out. The four cylinders take turns: 1, 2, 4, 3."
+     },
+     {
+      "h": "Changing gears with your feet",
+      "t": "There was no gear stick. The driver used three pedals and a hand lever. The gears always touch each other. To change speed, a band grabs one drum and holds it still, and that makes the gears turn the shaft in a new way."
+     },
+     {
+      "h": "Why “planetary”?",
+      "t": "Ford called it a planetary transmission. The small gears travel around a gear in the middle, the way planets travel around the sun."
+     }
+    ],
+    "startD": "Press the steps in order, from 1 to 7.",
+    "steps": [
+     {
+      "b": "Pull the hand lever back",
+      "m": "The back brakes are on and the gears are in neutral. The car will not roll over you when the engine starts."
+     },
+     {
+      "b": "Pull the priming wire and give the crank a few part turns",
+      "m": "The wire is at the bottom corner of the radiator. Gas and air go into the cylinders. The switch is still off, so nothing burns yet."
+     },
+     {
+      "b": "Set the spark lever so the spark comes late",
+      "m": "This is the left lever under the steering wheel. A late spark is safer for your arm."
+     },
+     {
+      "b": "Open the gas lever a little",
+      "m": "This is the right lever. About five or six notches is enough. There was no gas pedal."
+     },
+     {
+      "b": "Turn the switch to “magneto”",
+      "m": "The magneto makes electricity when the flywheel turns. Now the spark plugs can work."
+     },
+     {
+      "b": "Push the crank in and pull it up fast",
+      "m": "The engine is running! The fan is turning. Always pull up. Never push down."
+     },
+     {
+      "b": "Move the spark lever down",
+      "m": "The spark comes earlier, so the engine runs better. Let it warm up. You are ready to drive."
+     }
+    ],
+    "kickB": "What if the spark came too early?",
+    "kickM": "The gas burns before the piston reaches the top. The piston is thrown back down, and the crank kicks backward. A 1915 repair book warned that this could hurt a driver’s wrist or arm.",
+    "again": "Start over",
+    "inD": "Part of the metal is cut away. The red edges show the cuts. Press the button to move every piston one step.",
+    "moveB": "Move one step",
+    "runB": "Let it run slowly",
+    "stopB": "Stop it",
+    "cylH": "What each cylinder is doing",
+    "cyl": "Cylinder",
+    "moves": [
+     "Pull in",
+     "Squeeze",
+     "Burn",
+     "Push out"
+    ],
+    "gearD": "Choose what the driver does. Watch which band closes and how fast the blue shaft turns.",
+    "gears": {
+     "neutral": {
+      "b": "Left pedal halfway: neutral",
+      "t": "The engine turns, but the blue shaft stands still. The gears spin and move nothing."
+     },
+     "low": {
+      "b": "Left pedal all the way down: low",
+      "t": "A band holds the yellow drum still. The engine turns 11 times to turn the shaft 4 times. The car is slow but strong. Drivers used this to start and to climb steep hills."
+     },
+     "high": {
+      "b": "Left pedal up: high",
+      "t": "The clutch plates press together. Everything turns as one. The shaft turns as fast as the engine."
+     },
+     "reverse": {
+      "b": "Middle pedal down: reverse",
+      "t": "A band holds the green drum still. Now the gears turn the shaft backward, one time for every 4 turns of the engine."
+     },
+     "brake": {
+      "b": "Right pedal down: brake",
+      "t": "A band grabs the blue drum, which is joined to the shaft. The car stops. The driver also keeps the left pedal halfway."
+     }
+    },
+    "spE": "Engine",
+    "spS": "Shaft",
+    "spC": "Car",
+    "rpm": "turns a minute",
+    "mph": "miles an hour",
+    "back": "backward",
+    "still": "not moving",
+    "about": "about",
+    "slow": "The numbers are for an engine at 900 turns a minute. The model turns much more slowly so that you can see it.",
+    "pause": "Stop the model",
+    "play": "Run the model",
+    "guess": "This cutaway follows drawings in Ford’s 1914 manual and a 1915 repair book. We spread some parts apart and added the colors and the stand.",
+    "r": [
+     "FM",
+     "PG"
+    ],
+    "mc": [
+     {
+      "q": "Why did the driver set the spark to come late before turning the crank?",
+      "o": [
+       "To save the gas that was in the tank",
+       "To keep the crank from kicking back",
+       "To make the headlamps shine much brighter",
+       "To keep the radiator water warm"
+      ],
+      "a": 1,
+      "why": "An early spark could throw the crank backward and hurt the driver’s arm. A late spark was safer."
+     },
+     {
+      "q": "What happened when the left pedal was pushed all the way down?",
+      "o": [
+       "The car went into low gear",
+       "The car started to go backward",
+       "The engine shut off right away",
+       "The headlamps came on"
+      ],
+      "a": 0,
+      "why": "All the way down was low. Halfway was neutral. All the way up was high."
      }
     ],
     "wq": []
@@ -828,7 +987,7 @@ window.FORDT={
  "es": {
   "title": "El auto que lo cambió todo",
   "deck": "Detroit, 1914. Un auto baja de precio, un trabajo se acelera y la gente empieza a vivir y trabajar de otra manera.",
-  "opening": "En 1908 era raro ver un auto en gran parte de Estados Unidos. En 1920 había más de nueve millones de autos y camiones. Un auto negro y sencillo tuvo mucho que ver: el Ford Modelo T. En esta exploración vas a desarmar uno, armar otro en una línea móvil y decidir si aceptarías un trabajo allí.",
+  "opening": "En 1908 era raro ver un auto en gran parte de Estados Unidos. En 1920 había más de nueve millones de autos y camiones. Un auto negro y sencillo tuvo mucho que ver: el Ford Modelo T. En esta exploración vas a desarmar uno, arrancar su motor, armar otro en una línea móvil y decidir si aceptarías un trabajo allí.",
   "question": "¿Cómo cambió un auto la forma de trabajar y de vivir en Estados Unidos?",
   "skill": "Habilidad: causa y efecto",
   "skillNote": "Vas a usar números, fotografías y las palabras de dos personas de la época. Busca qué causó cada cambio, quién ganó y quién pagó un costo.",
@@ -842,7 +1001,25 @@ window.FORDT={
    "dash": "Tablero y volante",
    "radiator": "Radiador",
    "wheels": "Ruedas",
-   "body": "Carrocería y capota"
+   "body": "Carrocería y capota",
+   "lever": "Palanca de mano",
+   "prime": "Alambre de cebado",
+   "spark": "Palanca de la chispa",
+   "throt": "Palanca del gas",
+   "sw": "Interruptor",
+   "starter": "Manivela",
+   "piston": "Pistón",
+   "valves": "Válvulas",
+   "plug": "Bujía",
+   "crank": "Cigüeñal",
+   "cam": "Engranaje del árbol de levas",
+   "fly": "Volante del motor",
+   "planets": "Engranajes triples",
+   "revd": "Tambor de reversa",
+   "lowd": "Tambor de baja",
+   "braked": "Tambor del freno",
+   "clutch": "Discos del embrague",
+   "shaft": "Hacia las ruedas traseras"
   },
   "stations": [
    {
@@ -959,6 +1136,145 @@ window.FORDT={
       ],
       "a": 3,
       "why": "El Modelo T de 1914 no tenía arranque eléctrico. El conductor giraba a mano la manivela debajo del radiador."
+     }
+    ],
+    "wq": []
+   },
+   {
+    "id": "drive",
+    "nav": "Arráncalo",
+    "h": "Arráncalo y manéjalo",
+    "dq": "¿Qué tenía que hacer el conductor para que el auto se moviera?",
+    "tabs": [
+     "1. Arranca el motor",
+     "2. Dentro del motor",
+     "3. Pedales y engranajes"
+    ],
+    "blocks": [
+     {
+      "h": "Sin botón de arranque",
+      "t": "En 1914 el conductor arrancaba el motor a mano. El manual de Ford para los dueños daba los pasos en orden. Hazlos aquí. El auto no lleva carrocería para que veas cada control."
+     },
+     {
+      "h": "Cuatro movimientos, una y otra vez",
+      "t": "Dentro del motor un pistón hace cuatro movimientos. Toma gasolina y aire. Los aprieta. Una chispa los quema, y eso empuja el pistón hacia abajo con fuerza. Luego el pistón saca el humo. Los cuatro cilindros se turnan: 1, 2, 4, 3."
+     },
+     {
+      "h": "Cambiar de velocidad con los pies",
+      "t": "No había palanca de cambios. El conductor usaba tres pedales y una palanca de mano. Los engranajes siempre se tocan. Para cambiar de velocidad, una banda sujeta un tambor, y así los engranajes mueven la flecha de otra manera."
+     },
+     {
+      "h": "¿Por qué “planetaria”?",
+      "t": "Ford la llamaba transmisión planetaria. Los engranajes pequeños viajan alrededor de uno central, como los planetas alrededor del sol."
+     }
+    ],
+    "startD": "Presiona los pasos en orden, del 1 al 7.",
+    "steps": [
+     {
+      "b": "Jala la palanca de mano hacia atrás",
+      "m": "Los frenos traseros están puestos y los engranajes están en neutral. El auto no te atropella cuando arranque el motor."
+     },
+     {
+      "b": "Jala el alambre de cebado y da vueltas cortas a la manivela",
+      "m": "El alambre está en la esquina de abajo del radiador. Entran gasolina y aire en los cilindros. El interruptor sigue apagado, así que nada se quema todavía."
+     },
+     {
+      "b": "Pon la palanca de la chispa para que la chispa llegue tarde",
+      "m": "Es la palanca izquierda debajo del volante. Una chispa tardía es más segura para tu brazo."
+     },
+     {
+      "b": "Abre un poco la palanca del gas",
+      "m": "Es la palanca derecha. Bastan unas cinco o seis muescas. No había pedal del gas."
+     },
+     {
+      "b": "Pon el interruptor en “magneto”",
+      "m": "El magneto produce electricidad cuando gira el volante del motor. Ahora las bujías pueden funcionar."
+     },
+     {
+      "b": "Empuja la manivela hacia adentro y súbela rápido",
+      "m": "¡El motor funciona! El ventilador gira. Siempre se jala hacia arriba. Nunca se empuja hacia abajo."
+     },
+     {
+      "b": "Baja la palanca de la chispa",
+      "m": "La chispa llega antes y el motor funciona mejor. Deja que se caliente. Ya puedes manejar."
+     }
+    ],
+    "kickB": "¿Y si la chispa llegaba muy pronto?",
+    "kickM": "La gasolina se quema antes de que el pistón llegue arriba. El pistón regresa hacia abajo y la manivela da un golpe hacia atrás. Un libro de reparación de 1915 advertía que esto podía lastimar la muñeca o el brazo.",
+    "again": "Empezar otra vez",
+    "inD": "Se cortó parte del metal. Los bordes rojos muestran los cortes. Presiona el botón para mover cada pistón un paso.",
+    "moveB": "Mover un paso",
+    "runB": "Dejarlo andar despacio",
+    "stopB": "Pararlo",
+    "cylH": "Qué hace cada cilindro",
+    "cyl": "Cilindro",
+    "moves": [
+     "Toma",
+     "Aprieta",
+     "Quema",
+     "Saca"
+    ],
+    "gearD": "Elige lo que hace el conductor. Mira qué banda se cierra y qué tan rápido gira la flecha azul.",
+    "gears": {
+     "neutral": {
+      "b": "Pedal izquierdo a la mitad: neutral",
+      "t": "El motor gira, pero la flecha azul no se mueve. Los engranajes giran y no mueven nada."
+     },
+     "low": {
+      "b": "Pedal izquierdo hasta abajo: baja",
+      "t": "Una banda sujeta el tambor amarillo. El motor da 11 vueltas para que la flecha dé 4. El auto va lento, pero con fuerza. Se usaba para salir y para subir cuestas."
+     },
+     "high": {
+      "b": "Pedal izquierdo arriba: alta",
+      "t": "Los discos del embrague se juntan. Todo gira como una sola pieza. La flecha gira tan rápido como el motor."
+     },
+     "reverse": {
+      "b": "Pedal del medio abajo: reversa",
+      "t": "Una banda sujeta el tambor verde. Ahora los engranajes mueven la flecha hacia atrás, una vez por cada 4 vueltas del motor."
+     },
+     "brake": {
+      "b": "Pedal derecho abajo: freno",
+      "t": "Una banda sujeta el tambor azul, que está unido a la flecha. El auto se detiene. El conductor también mantiene el pedal izquierdo a la mitad."
+     }
+    },
+    "spE": "Motor",
+    "spS": "Flecha",
+    "spC": "Auto",
+    "rpm": "vueltas por minuto",
+    "mph": "millas por hora",
+    "back": "hacia atrás",
+    "still": "sin moverse",
+    "about": "unas",
+    "slow": "Los números son para un motor a 900 vueltas por minuto. El modelo gira mucho más despacio para que lo veas.",
+    "pause": "Parar el modelo",
+    "play": "Mover el modelo",
+    "guess": "Este corte sigue dibujos del manual de Ford de 1914 y de un libro de reparación de 1915. Separamos algunas piezas y agregamos los colores y el soporte.",
+    "r": [
+     "FM",
+     "PG"
+    ],
+    "mc": [
+     {
+      "q": "¿Por qué el conductor ponía la chispa tardía antes de girar la manivela?",
+      "o": [
+       "Para ahorrar la gasolina del tanque",
+       "Para que la manivela no golpeara",
+       "Para que los faros alumbraran mucho más",
+       "Para mantener tibia el agua"
+      ],
+      "a": 1,
+      "why": "Una chispa temprana podía lanzar la manivela hacia atrás y lastimar el brazo. Una chispa tardía era más segura."
+     },
+     {
+      "q": "¿Qué pasaba al pisar el pedal izquierdo hasta abajo?",
+      "o": [
+       "El auto entraba en baja",
+       "El auto empezaba a ir hacia atrás",
+       "El motor se apagaba",
+       "Se encendían los faros"
+      ],
+      "a": 0,
+      "why": "Hasta abajo era baja. A la mitad era neutral. Arriba era alta."
      }
     ],
     "wq": []

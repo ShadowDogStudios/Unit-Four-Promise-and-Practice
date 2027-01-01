@@ -24,13 +24,13 @@
     document.title = C.title + ' — Promise & Practice';
   }
 
-  var ST = C.stations, N = ST.length, TOTAL = 12, L = 'ABCD';
+  var ST = C.stations, N = ST.length, TOTAL = 14, L = 'ABCD';
   ST.forEach(function (s, i) { s.id = EN.stations[i].id; });
   var SECS = [['cover', T('Start', 'Inicio')]].concat(ST.map(function (s) { return [s.id, s.nav]; })).concat([['finish', T('Finish', 'Final')]]);
   var REC = C.rec;
   var PAPER = '../assignments/paper/u4_model_t_paper' + (ES ? '-es' : '');
-  /* question numbers in page order: 1-2 price, 3 the car, 4 order, 5 the line, 6-7 the job, 8 daily life, 9-10 war, 11 source, 12 sort */
-  var MCBASE = { 0: 1, 1: 3, 2: 5, 3: 6, 4: 8, 5: 9, 6: 11 }, QORD = 4, QSORT = 12;
+  /* question numbers in page order: 1-2 price, 3 the car, 4-5 starting and gears, 6 order, 7 the line, 8-9 the job, 10 daily life, 11-12 war, 13 source, 14 sort */
+  var MCBASE = { 0: 1, 1: 3, 2: 4, 3: 7, 4: 8, 5: 10, 6: 11, 7: 13 }, QORD = 6, QSORT = 14;
   var PARTS = ['frame', 'axles', 'tank', 'motor', 'dash', 'radiator', 'wheels', 'body'];
   /* reading blocks carry data-nw="NN" in page order, so a narration script can follow them one by one */
   var ncN = 0;
@@ -103,7 +103,7 @@
       fig('cover', 'cv-fig') + '</div></section>';
   }
 
-  /* ---------- the 3D stage (one canvas, shared by stations 2 and 3, built when first opened) ---------- */
+  /* ---------- the 3D stage (one canvas, shared by stations 2, 3 and 4, built when first opened) ---------- */
   function stageSlot(k) { return '<div class="st3-slot" data-slot="' + k + '"></div>'; }
   var stage = document.createElement('div'); stage.className = 'st3';
   stage.innerHTML = '<div class="st3-view"><canvas tabindex="0" aria-label="' + T('3D model of the Model T. Drag, or use the arrow keys, to turn it.', 'Modelo 3D del Modelo T. Arrastra, o usa las teclas de flecha, para girarlo.') + '"></canvas><div class="st3-labs" aria-hidden="true"></div>' +
@@ -132,8 +132,22 @@
       '<div class="two-b"><div class="pt"><h3>' + esc(s.partsH) + '</h3><p class="chk-d">' + esc(s.partsD) + '</p><div class="pt-b no-print" role="group" aria-label="' + esc(s.partsH) + '">' + PARTS.map(function (k) { return '<button type="button" class="btn sm" data-part="' + k + '" aria-pressed="false">' + esc(C.labels[k]) + '</button>'; }).join('') + '</div><p class="pt-t" id="pt-t" aria-live="polite" hidden></p><p class="no-print"><button type="button" class="btn sm" id="pt-all" hidden>' + esc(s.allB) + '</button></p></div>' +
       '<div data-hl="xr-' + s.id + '">' + blocks(s) + '</div></div></div>' + close(si);
   }
+  var GEARS = ['neutral', 'low', 'high', 'reverse', 'brake'];
+  function driveSec() {
+    var si = 2, s = ST[si];
+    function pane(i, h) { return '<div class="dv-p" data-pane="' + i + '" role="tabpanel" aria-labelledby="dv-t' + i + '"' + (i ? ' hidden' : '') + '>' + h + '</div>'; }
+    var start = '<p class="chk-d">' + esc(s.startD) + '</p><ol class="dv-s no-print" id="dv-steps">' + s.steps.map(function (x, i) { return '<li data-li="' + (i + 1) + '"><button type="button" class="btn" data-ds="' + (i + 1) + '"><b>' + (i + 1) + '</b><span>' + esc(x.b) + '</span></button><p class="dv-m" hidden>' + esc(x.m) + '</p></li>'; }).join('') + '</ol>' +
+      '<div class="dv-k no-print"><button type="button" class="btn sm" id="dv-kick">' + esc(s.kickB) + '</button><button type="button" class="btn sm" id="dv-again">' + esc(s.again) + '</button></div><p class="dv-m dv-km" id="dv-km" aria-live="polite" hidden>' + esc(s.kickM) + '</p><input type="hidden" name="start_n" value="0">';
+    var inside = '<p class="chk-d">' + esc(s.inD) + '</p><div class="dv-k no-print"><button type="button" class="btn primary" id="en-move">' + esc(s.moveB) + '</button><button type="button" class="btn" id="en-run" aria-pressed="false">' + esc(s.runB) + '</button></div>' +
+      '<h4 class="dv-h">' + esc(s.cylH) + '</h4><table class="cy" id="cy"><thead><tr><th scope="col">' + esc(s.cyl) + '</th>' + s.moves.map(function (m, i) { return '<th scope="col"><i class="c' + i + '"></i>' + esc(m) + '</th>'; }).join('') + '</tr></thead><tbody>' + [1, 2, 3, 4].map(function (n) { return '<tr data-cy="' + (n - 1) + '"><th scope="row">' + n + '</th>' + '<td></td><td></td><td></td><td></td>'.replace(/<td>/g, '<td>') + '</tr>'; }).join('') + '</tbody></table>';
+    var gears = '<p class="chk-d">' + esc(s.gearD) + '</p><div class="gr-b no-print" role="group" aria-label="' + esc(s.tabs[2]) + '">' + GEARS.map(function (k) { return '<button type="button" class="btn" data-gear="' + k + '" aria-pressed="false">' + esc(s.gears[k].b) + '</button>'; }).join('') + '</div>' +
+      '<p class="gr-t" id="gr-t" aria-live="polite"></p><dl class="gr-n"><div><dt>' + esc(s.spE) + '</dt><dd id="gr-e"></dd></div><div><dt>' + esc(s.spS) + '</dt><dd id="gr-s"></dd></div><div><dt>' + esc(s.spC) + '</dt><dd id="gr-c"></dd></div></dl><p class="guess">' + esc(s.slow) + '</p><p class="no-print"><button type="button" class="btn sm" id="gr-run" aria-pressed="true"></button></p>';
+    return open(si, 'xr-drive') + '<div class="dv-tabs no-print" role="tablist">' + s.tabs.map(function (t, i) { return '<button type="button" class="btn" role="tab" id="dv-t' + i + '" data-dt="' + i + '" aria-selected="' + (i === 0) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
+      '<div class="dv"><div class="dv-a">' + stageSlot('drive') + bar() + '</div><div class="dv-b">' + pane(0, start) + pane(1, inside) + pane(2, gears) + '</div></div><p class="guess">' + esc(s.guess) + '</p>' +
+      '<div class="cols" data-hl="xr-' + s.id + '">' + blocks(s) + '</div>' + close(si);
+  }
   function runSec() {
-    var si = 2, s = ST[si], mix = [5, 3, 7, 1, 4, 6, 2];
+    var si = 3, s = ST[si], mix = [5, 3, 7, 1, 4, 6, 2];
     BEFORE[si] = '<fieldset class="ordq" id="ordq"><legend><span class="xr-qn">' + QORD + '</span> ' + esc(s.orderH) + '</legend><p class="chk-d">' + esc(s.orderD) + '</p><ol class="ord" id="ord"></ol>' +
       '<input type="hidden" name="ord" value="' + EN.stations[si].orderStart.join(',') + '"><input type="hidden" name="chk_ord" value="">' +
       '<div class="mc-act"><button type="button" class="btn" data-chk-ord>' + T('Check my order', 'Revisar mi orden') + '</button><span class="mark" aria-live="polite"></span></div><p class="why" hidden></p></fieldset>';
@@ -146,32 +160,32 @@
       '<div class="wy-c" aria-hidden="true"><span>' + car8 + '</span><i></i><span>' + new Array(9).join(car8) + '</span></div><p class="tb-rule"' + nw() + '>' + esc(s.timeRule) + '</p></section>';
     return open(si, 'xr-run') + '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '</div><div class="two-a">' + fig('dash', '', s.figNote) + '</div></div>' + build + tb + close(si);
   }
-  function stance(k, l) { var s = ST[3]; return '<div class="st-r" role="group" aria-label="' + esc(l) + '"><span>' + esc(l) + '</span>' + s.stO.map(function (o, i) { return '<button type="button" class="btn" data-st="' + k + ',' + i + '" aria-pressed="false">' + esc(o) + '</button>'; }).join('') + '<input type="hidden" name="st_' + k + '" value=""></div>'; }
+  function stance(k, l) { var s = ST[4]; return '<div class="st-r" role="group" aria-label="' + esc(l) + '"><span>' + esc(l) + '</span>' + s.stO.map(function (o, i) { return '<button type="button" class="btn" data-st="' + k + ',' + i + '" aria-pressed="false">' + esc(o) + '</button>'; }).join('') + '<input type="hidden" name="st_' + k + '" value=""></div>'; }
   function jobSec() {
-    var si = 3, s = ST[si];
+    var si = 4, s = ST[si];
     return open(si, 'xr-job') + '<div class="st-x"><h3>' + esc(s.stH) + '</h3><p class="chk-d">' + esc(s.stNote) + '</p>' + stance('a', s.stA) + '</div>' +
       '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '</div><div class="two-a">' + fig('crowd', '', s.figNote) + '</div></div>' +
       '<div class="st-x"><h3>' + esc(s.stH) + '</h3>' + stance('b', s.stB) + '<p class="st-m" id="st-m" aria-live="polite" hidden></p></div>' + close(si);
   }
   function lifeSec() {
-    var si = 4, s = ST[si], sq = ''; for (var i = 0; i < 100; i++) sq += '<i' + (i < 31 ? ' class="on"' : '') + '></i>';
+    var si = 5, s = ST[si], sq = ''; for (var i = 0; i < 100; i++) sq += '<i' + (i < 31 ? ' class="on"' : '') + '></i>';
     return open(si, 'xr-life') + '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '</div><div class="two-a">' + fig('street', '', s.figNote) + '</div></div>' +
       '<div class="lf"><section class="tb"><h3>' + esc(s.regH) + '</h3><ul class="wy rg">' + S.reg.map(function (r) { return '<li><b>' + r[0] + '</b><div class="wy-r"><span class="wy-b" style="width:' + Math.max(.6, r[1] / 9.2 * 100).toFixed(1) + '%"></span><b>' + (r[1] < .1 ? num(r[1] * 1e6) : r[1] < 1 ? num(Math.round(r[1] * 1e6)) : r[1] + ' ' + esc(s.regU)) + '</b></div></li>'; }).join('') + '</ul></section>' +
       '<section class="tb"><h3>' + esc(s.farmH) + '</h3><div class="fm-g" aria-hidden="true">' + sq + '</div><p class="fm-t">' + esc(s.farmT) + '</p></section></div>' + close(si);
   }
   function warSec() {
-    var si = 5, s = ST[si];
+    var si = 6, s = ST[si];
     return open(si, 'xr-crew') + '<div class="two"><div class="two-b" data-hl="xr-' + s.id + '">' + blocks(s) + '<p class="no-print"><a class="btn" href="../xray-car/index.html">' + esc(s.link) + '</a></p></div><div class="two-a">' + fig('fordint', 'fg-side', s.figNote) + '</div></div><div class="wp">' + ['oscar', 'jones', 'amb'].map(function (k) { return fig(k, '', s.pics[k]); }).join('') + '</div>' + close(si);
   }
   function sourceSec() {
-    var si = 6, s = ST[si];
+    var si = 7, s = ST[si];
     function box(h, t, x) { return '<div class="tr vo"><h4>' + esc(h) + '</h4><div class="tr-b">' + t.map(function (p) { return '<p' + nw() + '>' + esc(p) + '</p>'; }).join('') + (x || '') + '</div></div>'; }
     return open(si, 'xr-source') + '<div class="src-grid"><div class="src-a">' + fig('motor', '', s.figNote) + '</div><div class="src-b"><div data-hl="xr-' + s.id + '">' + blocks(s) + '</div>' + box(s.aH, s.aT) + box(s.bH, s.bT, '<p class="vo-l"><a href="https://www.thehenryford.org/collections-and-research/digital-collections/artifact/75234" target="_blank" rel="noopener">' + esc(s.bLink) + '</a></p>') +
       '<div class="src-help"><h3>' + esc(s.stepsH) + '</h3><ol>' + s.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><h3>' + esc(s.wordsH) + '</h3><dl>' + s.words.map(function (w) { return '<dt>' + esc(w[0]) + '</dt><dd>' + esc(w[1]) + '</dd>'; }).join('') + '</dl></div>' +
       '<p class="hist"' + nw() + '>' + esc(s.hist) + '</p></div></div>' + close(si);
   }
   function weighSec() {
-    var si = 7, s = ST[si];
+    var si = 8, s = ST[si];
     var cases = '<section class="cases" aria-labelledby="cs-h"><h3 id="cs-h">' + esc(s.casesH) + '</h3><div class="cases-2" data-hl="xr-cases">' + s.cases.map(function (c, i) { var k = nw(); return '<div class="case case-' + i + '"><h4' + k + '>' + esc(c.h) + '</h4><ul>' + c.p.map(function (p) { return '<li' + k + '>' + esc(p) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></section>';
     AFTER[si] = '<fieldset class="sortq" id="sortq"><legend><span class="xr-qn">' + QSORT + '</span> ' + esc(s.sortH) + '</legend><p class="chk-d">' + esc(s.sortD) + '</p><div class="so-head" aria-hidden="true"><span></span><b>' + esc(s.sortCols[0]) + '</b><b>' + esc(s.sortCols[1]) + '</b></div>' +
       s.sort.map(function (it, i) { return '<div class="so-row" role="radiogroup" aria-labelledby="so-t' + i + '"><p id="so-t' + i + '">' + esc(it.t) + '</p>' + [0, 1].map(function (c) { return '<label class="so-o"><input type="radio" name="so_' + i + '" value="' + c + '"><span>' + esc(s.sortCols[c]) + '</span></label>'; }).join('') + '</div>'; }).join('') +
@@ -196,7 +210,7 @@
   var stubs = '<nav class="xr-stubs no-print" aria-label="' + T('Stations of this deep dive', 'Estaciones de esta exploración') + '"><ol>' + SECS.map(function (s, i) {
     return '<li><a href="#' + s[0] + '" data-go="' + s[0] + '"><b>' + (i === 0 ? '★' : i === SECS.length - 1 ? '✓' : i) + '</b><span>' + esc(s[1]) + '</span><i data-prog="' + s[0] + '"></i></a></li>';
   }).join('') + '</ol></nav>';
-  var body = cover() + priceSec() + carSec() + runSec() + jobSec() + lifeSec() + warSec() + sourceSec() + weighSec() + finish();
+  var body = cover() + priceSec() + carSec() + driveSec() + runSec() + jobSec() + lifeSec() + warSec() + sourceSec() + weighSec() + finish();
   root.innerHTML = '<nav class="crumbs no-print" aria-label="' + T('Breadcrumb', 'Ruta') + '"><a href="../index.html">' + T('Unit 4', 'Unidad 4') + '</a><span aria-hidden="true">›</span><a href="../index.html#deepdives">' + T('Deep Dives', 'A fondo') + '</a><span aria-hidden="true">›</span><span>' + esc(C.title) + '</span></nav>' +
     '<form class="xr-form" data-work="u4-model-t" autocomplete="off" novalidate>' + stubs + body + '<div id="xr-print" class="xr-print" aria-hidden="true"></div></form>';
   /* narration clips: reading blocks that belong together (a station heading, one panel, one box) share one
@@ -240,7 +254,7 @@
   window.addEventListener('hashchange', function () { go(location.hash.slice(1), true); });
 
   /* ---------- 3D: build on first use, park when the station closes ---------- */
-  var V = null, loading = false, failed = false, IS3D = { car: 1, line: 1 };
+  var V = null, loading = false, failed = false, IS3D = { car: 1, drive: 1, line: 1 };
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
   function stage3d(id) {
     if (!IS3D[id]) { if (V) V.stop(); return; }
@@ -259,6 +273,7 @@
   function ready(id) {
     if (!V) return;
     if (id === 'car') { V.view('car', true); V.boom(carOpen, true); if (carPart) V.pick(carPart); }
+    else if (id === 'drive') dvView(true);
     else { V.built(lineN()); V.view('line', true); }
     V.start();
   }
@@ -280,15 +295,49 @@
     b = e.target.closest('[data-st]'); if (b) { var p = b.dataset.st.split(','); setField('st_' + p[0], p[1]); stShow(); }
   });
 
-  /* ---------- station 3: build a car on the line ---------- */
+  /* ---------- station 3: start it, look inside, change gears ---------- */
+  var dvT = 0, enRun = false, grRun = !REDUCE, gear = 'neutral', DS = ST[2];
+  function sn() { var n = +val('start_n') || 0; return n < 0 || n > 7 ? 0 : n; }
+  function dvView(snap) {
+    if (!V) return;
+    if (dvT === 0) { V.view('start', snap); V.startAt(sn() > 6 ? 8 : sn(), false); if (sn() > 6) V.sview(8); return; }
+    V.unit(cyShow).then(function () {
+      if (cur !== 'drive' || dvT === 0) return;
+      if (dvT === 1) { V.view('engine', snap); V.gear('neutral'); V.spin(enRun, 1.5); } else { V.view('gears', snap); V.gear(gear); V.spin(grRun, 2.4); }
+    }).catch(function () {});
+  }
+  /* k: how many half turns have passed since cylinder 1 began to burn. Order 1, 2, 4, 3. */
+  function cyShow(k) { [0, 1, 3, 2].forEach(function (w, c) { var m = (k - w + 4) % 4, col = [2, 3, 0, 1][m]; $$('[data-cy="' + c + '"] td', root).forEach(function (td, i) { td.className = i === col ? 'on c' + i : ''; td.textContent = i === col ? DS.moves[i] : ''; }); }); }
+  function dvShow() {
+    var n = sn(); $$('[data-dt]', root).forEach(function (b) { var on = +b.dataset.dt === dvT; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; }); $$('[data-pane]', root).forEach(function (p) { p.hidden = +p.dataset.pane !== dvT; });
+    $$('#dv-steps li', root).forEach(function (li) { var i = +li.dataset.li; li.className = i <= n ? 'done' : i === n + 1 ? 'next' : ''; $('button', li).disabled = i !== n + 1; $('.dv-m', li).hidden = i !== n; });
+    var r = $('#en-run'); r.textContent = enRun ? DS.stopB : DS.runB; r.setAttribute('aria-pressed', enRun ? 'true' : 'false'); $('#en-move').disabled = enRun;
+    press('[data-gear]', function (x) { return x.dataset.gear === gear; }); $('#gr-t').textContent = DS.gears[gear].t;
+    /* 900 turns a minute; tooth counts give 11 to 4 in low and 4 to 1 in reverse; back axle 40 to 11; 30-inch wheels */
+    var q = { neutral: 0, low: 4 / 11, high: 1, reverse: -.25, brake: 0 }[gear], sh = Math.round(900 * Math.abs(q)), mph = Math.round(sh * 11 / 40 * Math.PI * 30 / 12 * 60 / 5280), bk = q < 0 ? ', ' + DS.back : '';
+    $('#gr-e').textContent = '900 ' + DS.rpm; $('#gr-s').textContent = q ? DS.about + ' ' + sh + ' ' + DS.rpm + bk : DS.still; $('#gr-c').textContent = q ? DS.about + ' ' + mph + ' ' + DS.mph + bk : DS.still; $('#gr-run').textContent = grRun ? DS.pause : DS.play; $('#gr-run').setAttribute('aria-pressed', grRun ? 'true' : 'false');
+  }
+  function dvTab(i) { dvT = i; dvShow(); dvView(true); }
+  $('.dv-tabs').addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); dvTab((dvT + d + 3) % 3); $('#dv-t' + dvT).focus(); });
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dt]'); if (b) { dvTab(+b.dataset.dt); return; }
+    b = e.target.closest('[data-ds]'); if (b) { var i = +b.dataset.ds; if (i !== sn() + 1) return; setField('start_n', String(i)); $('#dv-km').hidden = true; dvShow(); if (V) V.startAt(i, true); var nx = $('#dv-steps [data-ds="' + (i + 1) + '"]') || $('#dv-again'); nx.focus({ preventScroll: true }); return; }
+    if (e.target.closest('#dv-again')) { setField('start_n', '0'); $('#dv-km').hidden = true; dvShow(); if (V) V.startAt(0, true); $('#dv-steps [data-ds="1"]').focus({ preventScroll: true }); return; }
+    if (e.target.closest('#dv-kick')) { $('#dv-km').hidden = false; if (V) V.kick(); return; }
+    if (e.target.closest('#en-move')) { if (V) V.stroke(); return; }
+    if (e.target.closest('#en-run')) { enRun = !enRun; dvShow(); if (V) V.spin(enRun, 1.5); return; }
+    b = e.target.closest('[data-gear]'); if (b) { gear = b.dataset.gear; if (!REDUCE) grRun = true; dvShow(); if (V) { V.gear(gear); V.spin(grRun, 2.4); } return; }
+    if (e.target.closest('#gr-run')) { grRun = !grRun; dvShow(); if (V) V.spin(grRun, 2.4); }
+  });
+  /* ---------- station 4: build a car on the line ---------- */
   function lineN() { var n = +val('line_n') || 1; return n < 1 || n > 8 ? 1 : n; }
   function lineShow(msg, bad) {
-    var n = lineN(), s = ST[2], say = $('#bl-say');
+    var n = lineN(), s = ST[3], say = $('#bl-say');
     $$('[data-put]', root).forEach(function (b) { var i = +b.dataset.put; b.disabled = i < n; b.classList.toggle('on', i < n); });
     say.className = 'bl-say' + (bad ? ' no' : ''); say.innerHTML = '<b class="bl-n">' + n + '/8</b> ' + esc(msg || (n === 1 ? s.buildStart : n === 8 ? s.buildDone : s.buildMsg[PARTS[n - 1]])); $('#bl-again').hidden = n < 8; $('#bl-b').hidden = n > 7;
   }
   function put(i, b) {
-    var n = lineN(), s = ST[2]; if (V && V.busy()) return;
+    var n = lineN(), s = ST[3]; if (V && V.busy()) return;
     if (i !== n) { lineShow(s.buildNo, true); return; }
     setField('line_n', String(n + 1)); lineShow(n === 7 ? s.buildMsg.body + ' ' + s.buildDone : ''); if (V) V.add();
     if (n === 7) $('#bl-again').focus();
@@ -303,7 +352,7 @@
   $('#pc-g').addEventListener('click', function (e) { var x = e.target.closest('[data-pi]'); if (x) { $('#pc-r').value = x.dataset.pi; pcShow(); } });
   function stShow() {
     press('[data-st]', function (x) { var p = x.dataset.st.split(','); return val('st_' + p[0]) === p[1]; });
-    var a = val('st_a'), b = val('st_b'), m = $('#st-m'); m.hidden = a === '' || b === ''; m.textContent = a === b ? ST[3].stSame : ST[3].stDiff;
+    var a = val('st_a'), b = val('st_b'), m = $('#st-m'); m.hidden = a === '' || b === ''; m.textContent = a === b ? ST[4].stSame : ST[4].stDiff;
   }
 
   /* ---------- self-checked questions ---------- */
@@ -321,7 +370,7 @@
     why.textContent = ST[si].mc[qi].why; why.hidden = false;
     return ok;
   }
-  var SORT = EN.stations[7].sort, ORD = EN.stations[2], OS = ST[2];
+  var SORT = EN.stations[8].sort, ORD = EN.stations[3], OS = ST[3];
   function sortState() {
     var fs = $('#sortq'), done = val('chk_sort') === '1', mark = $('.mark', fs), why = $('.why', fs), btn = $('[data-chk-sort]', fs), right = 0, all = true;
     $$('.so-row', fs).forEach(function (row, i) {
@@ -332,7 +381,7 @@
     if (!done || !all) { btn.hidden = false; why.hidden = true; fs.classList.remove('done'); if (!done) { mark.textContent = ''; mark.className = 'mark'; } return null; }
     btn.hidden = true; fs.classList.add('done'); var ok = right === SORT.length;
     mark.textContent = ok ? T('✓ All six are right', '✓ Las seis están bien') : '✗ ' + right + T(' of 6 are in the right place. The marked rows belong under the other heading.', ' de 6 están en su lugar. Las filas marcadas van bajo el otro título.'); mark.className = 'mark ' + (ok ? 'ok' : 'no');
-    why.textContent = ST[7].sortWhy; why.hidden = false; return ok;
+    why.textContent = ST[8].sortWhy; why.hidden = false; return ok;
   }
   function ordList() { var v = val('ord').split(',').map(Number); return v.length === 5 && v.slice().sort().join() === '0,1,2,3,4' ? v : ORD.orderStart.slice(); }
   function ordState() {
@@ -363,7 +412,7 @@
   function score() {
     var r = prog(), w = wrDone();
     $('#fn-big').textContent = r.right + T(' of ', ' de ') + TOTAL;
-    $('#fn-open').textContent = r.done < TOTAL ? (TOTAL - r.done) + T(' questions are not checked yet. Go back and press Check on each one.', ' preguntas todavía no están revisadas. Regresa y presiona Revisar en cada una.') : T('All 12 questions are checked.', 'Las 12 preguntas están revisadas.');
+    $('#fn-open').textContent = r.done < TOTAL ? (TOTAL - r.done) + T(' questions are not checked yet. Go back and press Check on each one.', ' preguntas todavía no están revisadas. Regresa y presiona Revisar en cada una.') : T('All 14 questions are checked.', 'Las 14 preguntas están revisadas.');
     $('#fn-wr').textContent = T('Written answers: ', 'Respuestas escritas: ') + w[0] + T(' of ', ' de ') + w[1] + '.';
     return r;
   }
@@ -418,13 +467,13 @@
     var wn = 0;
     ST.forEach(function (s, si) {
       h += '<h2>' + (si + 1) + '. ' + esc(s.h) + '</h2>';
-      if (si === 2) h += '<p class="pr-q">' + QORD + '. ' + esc(s.orderH) + '</p>' + ordList().map(function (k, i) { return '<p class="pr-a">' + (i + 1) + '. ' + esc(s.order[k]) + '</p>'; }).join('');
+      if (si === 3) h += '<p class="pr-q">' + QORD + '. ' + esc(s.orderH) + '</p>' + ordList().map(function (k, i) { return '<p class="pr-a">' + (i + 1) + '. ' + esc(s.order[k]) + '</p>'; }).join('');
       s.mc.forEach(function (m, qi) {
         var pick = form.querySelector('input[name="mc_' + si + '_' + qi + '"]:checked'), done = val('chk_' + si + '_' + qi) === '1';
         h += '<p class="pr-q">' + (MCBASE[si] + qi) + '. ' + esc(m.q) + '</p><p class="pr-a">' + (pick ? L[+pick.value] + '. ' + esc(m.o[+pick.value]) + (done ? (+pick.value === EN.stations[si].mc[qi].a ? ' ✓' : ' ✗') : T(' (not checked)', ' (sin revisar)')) : '—') + '</p>';
       });
-      if (si === 3) h += '<p class="pr-q">' + esc(s.stH) + '</p><p class="pr-a">' + esc(s.stA) + ': ' + (val('st_a') === '' ? '—' : esc(s.stO[+val('st_a')])) + '. ' + esc(s.stB) + ': ' + (val('st_b') === '' ? '—' : esc(s.stO[+val('st_b')])) + '</p>';
-      if (si === 7) h += '<p class="pr-q">' + QSORT + '. ' + esc(s.sortH) + '</p>' + s.sort.map(function (it, i) { var p = form.querySelector('input[name="so_' + i + '"]:checked'); return '<p class="pr-a">' + esc(it.t) + ' → ' + (p ? esc(s.sortCols[+p.value]) : '—') + '</p>'; }).join('');
+      if (si === 4) h += '<p class="pr-q">' + esc(s.stH) + '</p><p class="pr-a">' + esc(s.stA) + ': ' + (val('st_a') === '' ? '—' : esc(s.stO[+val('st_a')])) + '. ' + esc(s.stB) + ': ' + (val('st_b') === '' ? '—' : esc(s.stO[+val('st_b')])) + '</p>';
+      if (si === 8) h += '<p class="pr-q">' + QSORT + '. ' + esc(s.sortH) + '</p>' + s.sort.map(function (it, i) { var p = form.querySelector('input[name="so_' + i + '"]:checked'); return '<p class="pr-a">' + esc(it.t) + ' → ' + (p ? esc(s.sortCols[+p.value]) : '—') + '</p>'; }).join('');
       s.wq.forEach(function (w, i) { wn++; h += '<p class="pr-q">W' + wn + '. ' + esc(w.q) + '</p><p class="pr-a pr-w">' + esc(val('w_' + si + '_' + i)) + '</p>'; });
     });
     h += '<p class="pr-f">© 2026 ShadowDog Digital Studios. All Rights Reserved.</p>';
@@ -435,14 +484,14 @@
 
   /* ---------- saved work comes back (the hub's autosave fires "restored") ---------- */
   function restored() {
-    if (V && cur === 'line') V.built(lineN()); lineShow(); stShow(); prog(); if (cur === 'finish') score(); $('#fn-code').hidden = true; lastCode = '';
+    if (V && cur === 'line') V.built(lineN()); lineShow(); stShow(); dvShow(); if (V && cur === 'drive') dvView(true); prog(); if (cur === 'finish') score(); $('#fn-code').hidden = true; lastCode = '';
   }
   form.addEventListener('restored', restored);
   form.addEventListener('reset', function () {
     $$('input[type=hidden]', form).forEach(function (h) { h.value = h.name === 'ord' ? ORD.orderStart.join(',') : h.name === 'line_n' ? '1' : ''; });
     setTimeout(restored, 0);
   });
-  pcShow(); carShow(); lineShow(); stShow(); prog();
+  pcShow(); carShow(); dvShow(); cyShow(0); lineShow(); stShow(); prog();
 
   /* ---------- narration: one recording per station heading, panel or box; words light up as they are spoken.
      Recorded English only. Spanish keeps the hub's device-voice Read aloud unless Spanish recordings
@@ -571,7 +620,7 @@
       if (clips().length) { e.stopPropagation(); e.preventDefault(); start(null, false); }
     }, true);
     /* stop when the student starts to work */
-    var WORK = '.st3,.st3-bar,.pt-b,.bl-b,.st-r,.pc input,.pc-g,.mcq,.ordq,.sortq,.fn-id,.savebar';
+    var WORK = '.st3,.st3-bar,.dv-tabs,.dv-b,.pt-b,.bl-b,.st-r,.pc input,.pc-g,.mcq,.ordq,.sortq,.fn-id,.savebar';
     function work(e) { if ((mode || armed) && e.target.closest && e.target.closest(WORK)) stop(); }
     document.addEventListener('pointerdown', work, true);
     document.addEventListener('click', work, true);

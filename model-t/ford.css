@@ -288,3 +288,38 @@
 .wp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;align-items:start}
 .wp img{border:1px solid var(--line2);aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
 @media (max-width:760px){.wp{grid-template-columns:1fr;gap:20px}}
+/* station 3: start it, look inside, change gears */
+.dv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.dv-tabs .btn{min-height:48px;font-size:16px}
+.xr .dv-tabs .btn[aria-selected="true"]{background:var(--plate);border-color:var(--plate);color:#fff}
+.dv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:14px;align-items:start}
+.dv .st3-view{aspect-ratio:4/3}
+.dv-s{list-style:none;padding:0;margin-top:8px}
+.dv-s li{margin-top:6px}
+.dv-s .btn{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;width:100%;min-height:46px;padding:6px 12px 6px 8px;text-align:left;align-items:center;white-space:normal;font-size:16px;line-height:1.3}
+.dv-s .btn b{display:grid;place-items:center;height:30px;background:var(--plate);color:#fff;font:700 15px var(--sans)}
+.dv-s .btn[disabled]{opacity:.55}
+.xr .dv-s li.done .btn{opacity:1;background:#EAF3EC;border-color:#5E9A73}
+.dv-s li.next .btn{border-color:var(--glow);outline:2px solid var(--glow)}
+.dv-s li.next .btn b{background:var(--glow)}
+.dv-m{font:400 16.5px/1.5 var(--serif);padding:8px 12px 6px 14px;border-left:4px solid var(--glow);background:var(--glow-bg);margin-top:4px}
+.dv-k{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dv-km{margin-top:10px;border-left-color:var(--amber);background:var(--amber-bg)}
+.dv-h{font:600 16px var(--sans);margin:18px 0 6px}
+.cy{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;font:600 14.5px/1.25 var(--sans)}
+.cy th,.cy td{border:1px solid var(--line2);height:44px;padding:4px;text-align:center}
+.cy thead th{font-size:13.5px;background:#F1EFE8}
+.cy i{display:block;width:16px;height:16px;margin:0 auto 4px;border:1px solid #0003}
+.cy i.c0,.cy td.c0{background:#A9D0E6}.cy i.c1,.cy td.c1{background:#2B5F9E}.cy i.c2,.cy td.c2{background:#F2943F}.cy i.c3,.cy td.c3{background:#CFCAC2}
+.cy td.c1{color:#fff}
+.gr-b{display:grid;gap:6px;margin-top:8px}
+.gr-b .btn{justify-content:flex-start;text-align:left;min-height:46px;white-space:normal}
+.gr-t{font:400 17.5px/1.5 var(--serif);margin-top:14px;min-height:6em}
+.gr-n{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--rule)}
+.gr-n div{display:grid;grid-template-columns:5em minmax(0,1fr);padding:8px 0;border-bottom:1px solid var(--line2)}
+.gr-n dt{font:600 15.5px var(--sans)}.gr-n dd{font:400 17px var(--sans);font-variant-numeric:tabular-nums}
+@media (max-width:1020px){.dv{grid-template-columns:1fr}.gr-t{min-height:0}}
+@media (max-width:760px){.dv-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:16px}.dv-tabs .btn{font-size:14px;line-height:1.2;padding:4px 6px;white-space:normal;justify-content:center;text-align:center}.dv{gap:12px;margin-top:10px}}
+/* phones: the picture stays in sight while the buttons are pressed */
+@media (max-width:760px) and (min-height:640px){.dv-a{position:sticky;top:60px;z-index:6;background:var(--ground);padding-bottom:8px}.dv .st3-view{aspect-ratio:16/11}.dv .st3-bar{margin-top:6px}}
+@media (min-width:1021px){.xr-stubs ol{gap:4px}.xr-stubs a{font-size:13.5px;padding-right:7px;gap:5px}.xr-stubs a b{min-width:26px}}
