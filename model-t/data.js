@@ -848,7 +848,7 @@ window.FORDT={
      "She did not sign her name. She told Ford, “The chain system you have is a slave driver!” She wrote that her husband came home too tired to eat his supper.",
      "She also called the $5 a day “a blessing.” Then she said the men earned it."
     ],
-    "bLink": "Read the whole letter at The Henry Ford museum",
+    "bLink": "The whole letter is on The Henry Ford museum’s website: thehenryford.org, object 64.167.1.94.",
     "stepsH": "Three questions to ask",
     "steps": [
      "Who is speaking? How do they know about the work?",
@@ -1601,7 +1601,7 @@ window.FORDT={
      "No firmó con su nombre. Le dijo a Ford que su sistema de cadena trataba a los hombres como un capataz de esclavos. Escribió que su esposo llegaba a casa tan cansado que no cenaba.",
      "También dijo que los $5 al día eran una bendición. Luego dijo que los hombres se los ganaban."
     ],
-    "bLink": "Lee la carta completa en el museo The Henry Ford (en inglés)",
+    "bLink": "La carta completa está en el sitio web del museo The Henry Ford, en inglés: thehenryford.org, objeto 64.167.1.94.",
     "stepsH": "Tres preguntas",
     "steps": [
      "¿Quién habla? ¿Cómo sabe del trabajo?",

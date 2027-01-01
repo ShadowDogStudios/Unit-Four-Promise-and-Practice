@@ -180,7 +180,7 @@
   function sourceSec() {
     var si = 7, s = ST[si];
     function box(h, t, x) { return '<div class="tr vo"><h4>' + esc(h) + '</h4><div class="tr-b">' + t.map(function (p) { return '<p' + nw() + '>' + esc(p) + '</p>'; }).join('') + (x || '') + '</div></div>'; }
-    return open(si, 'xr-source') + '<div class="src-grid"><div class="src-a">' + fig('motor', '', s.figNote) + '</div><div class="src-b"><div data-hl="xr-' + s.id + '">' + blocks(s) + '</div>' + box(s.aH, s.aT) + box(s.bH, s.bT, '<p class="vo-l"><a href="https://www.thehenryford.org/collections-and-research/digital-collections/artifact/75234" target="_blank" rel="noopener">' + esc(s.bLink) + '</a></p>') +
+    return open(si, 'xr-source') + '<div class="src-grid"><div class="src-a">' + fig('motor', '', s.figNote) + '</div><div class="src-b"><div data-hl="xr-' + s.id + '">' + blocks(s) + '</div>' + box(s.aH, s.aT) + box(s.bH, s.bT, '<p class="vo-l">' + esc(s.bLink) + '</p>') +
       '<div class="src-help"><h3>' + esc(s.stepsH) + '</h3><ol>' + s.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><h3>' + esc(s.wordsH) + '</h3><dl>' + s.words.map(function (w) { return '<dt>' + esc(w[0]) + '</dt><dd>' + esc(w[1]) + '</dd>'; }).join('') + '</dl></div>' +
       '<p class="hist"' + nw() + '>' + esc(s.hist) + '</p></div></div>' + close(si);
   }
